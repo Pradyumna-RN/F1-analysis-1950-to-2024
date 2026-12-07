@@ -1,23 +1,55 @@
-# Project 03 — F1 Performance Dashboard (Power BI)
+# Formula 1 Analysis (1950–2024)
 
-**File:** `F1-Analysis-1950-2024.pbix` (existing; kept outside this repo — 6 MB binary)
+![F1 dashboard](assets/dashboard.png)
 
-**What it is:** a single-page Power BI report over 75 seasons of Formula 1 results — 26,759 race entries, 1,125 races (1950–2024), 861 drivers and 16 model tables. Driven by six slicers, with KPI cards, a season points trend, a top-drivers table, DNF reasons, and completion/accident gauges.
+Power BI dashboard exploring Formula 1 history across seasons, drivers, constructors, and circuits.
 
-**Why it is in the portfolio:** it is the Power BI / DAX evidence. It shows a working model, advanced DAX (`LOOKUPVALUE` + `SELECTEDVALUE` + `TOPN` for dynamic driver profiles), and visual design.
+## What the dashboard covers
 
-**Read the review before showing it:** [POWERBI_F1_REVIEW.md](../../POWERBI_F1_REVIEW.md)
+- **Season trends** — points and race outcomes over time
+- **Driver performance** — wins, podiums, points, and career comparisons
+- **Constructor performance** — team results and standings
+- **Circuit view** — race locations and track-level results
+- **Interactive filters** — slice by season, driver, constructor, and circuit
 
-The review covers:
-- two metrics that are currently wrong (DNF reasons include `Finished`; completion rate counts lapped-but-classified drivers as failures),
-- two gauges stacked on the same coordinates,
-- unlabelled KPI cards,
-- inconsistent sprint-points handling between points and wins,
-- model naming (`res` is actually circuits; `drivers - Copy` duplicates drivers),
-- and a 30-minute design pass to make it interview-grade.
+## Repository structure
 
-## How to present it after the fixes
+```text
+.
+├── assets/
+│   └── dashboard.png              # Dashboard preview
+├── dataset/                       # Source data (Excel)
+│   ├── circuits.xlsx
+│   ├── constructor_results.xlsx
+│   ├── constructor_standings.xlsx
+│   ├── constructors.xlsx
+│   ├── driver_standings.xlsx
+│   ├── drivers.xlsx
+│   ├── lap_times.xlsx
+│   ├── pit_stops.xlsx
+│   ├── qualifying.xlsx
+│   ├── races.xlsx
+│   ├── results.xlsx
+│   ├── seasons.xlsx
+│   ├── sprint_results.xlsx
+│   └── status.xlsx
+├── docs/
+│   └── data-model-notes.md        # Model/metric review notes
+├── F1-Analysis-1950-2024.pbix     # Power BI report
+└── README.md
+```
 
-1. Export a PNG of the page (File → Export → PDF, or a screenshot) and put it at the top of this README.
-2. Add a one-paragraph "what this answers": *which drivers and constructors are strongest once era, reliability and points-system changes are accounted for.*
-3. Be ready to defend the metric definitions — that is the part interviewers care about.
+## Open the report
+
+1. Install [Power BI Desktop](https://powerbi.microsoft.com/desktop/).
+2. Open `F1-Analysis-1950-2024.pbix`.
+3. If Power BI asks for the data source path, point it to the `dataset/` folder in this repo and refresh.
+
+## Data
+
+The `dataset/` folder contains the Excel source tables used by the report (races, results, drivers, constructors, standings, lap times, pit stops, qualifying, circuits, seasons, and status).
+
+## Notes
+
+- Model/measure review notes are in [`docs/data-model-notes.md`](docs/data-model-notes.md).
+- The `.pbix` is the main dashboard artifact; the screenshot above is a quick preview for GitHub.
