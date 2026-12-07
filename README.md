@@ -1,6 +1,6 @@
 # Project 03 — F1 Performance Dashboard (Power BI)
 
-**File:** `f1 dashboard.pbix` (existing; kept outside this repo — 6 MB binary)
+**File:** `F1-Analysis-1950-2024.pbix` (existing; kept outside this repo — 6 MB binary)
 
 **What it is:** a single-page Power BI report over 75 seasons of Formula 1 results — 26,759 race entries, 1,125 races (1950–2024), 861 drivers and 16 model tables. Driven by six slicers, with KPI cards, a season points trend, a top-drivers table, DNF reasons, and completion/accident gauges.
 
