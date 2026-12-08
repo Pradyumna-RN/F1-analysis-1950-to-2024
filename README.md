@@ -4,8 +4,7 @@
 
 Power BI dashboard exploring 75 seasons of Formula 1 (1950-2024) across drivers, constructors, circuits, and race outcomes. Built on a 15-table data model covering 1,125 races and 26,759 race entries.
 
-**Live report (Power BI):** https://app.powerbi.com/links/htK6WPnxWH?ctid=7b887c76-d8d8-4448-9bf5-a51820345eb4&pbi_source=linkShare  
-*(Requires Power BI sign-in; for public no-sign-in access, use Power BI Service "Publish to web".)*
+**[View the live Power BI report](https://app.powerbi.com/links/htK6WPnxWH?ctid=7b887c76-d8d8-4448-9bf5-a51820345eb4&pbi_source=linkShare)**
 
 ## Questions this dashboard answers
 
