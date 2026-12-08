@@ -1,0 +1,57 @@
+table constructors
+	lineageTag: 2c01b92c-543c-4e53-bf5c-c8d7a447e83e
+
+	column constructorId
+		dataType: int64
+		formatString: 0
+		lineageTag: 3bacec18-b209-4eef-a6bc-5d24f0884fd4
+		summarizeBy: none
+		sourceColumn: constructorId
+
+		annotation SummarizationSetBy = Automatic
+
+	column constructorRef
+		dataType: string
+		lineageTag: 8273188c-ef4b-4586-a026-5b10d79a9a16
+		summarizeBy: none
+		sourceColumn: constructorRef
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: d0e26e25-383d-49b5-96f7-3f0c5b39e0d0
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column nationality
+		dataType: string
+		lineageTag: f82ca90a-ea7c-40dc-87cf-236e0f0deef2
+		summarizeBy: none
+		sourceColumn: nationality
+
+		annotation SummarizationSetBy = Automatic
+
+	column url
+		dataType: string
+		lineageTag: 6fde850f-9b79-4200-8e3b-3ed35a0ae5dd
+		summarizeBy: none
+		sourceColumn: url
+
+		annotation SummarizationSetBy = Automatic
+
+	partition constructors = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\Downloads\f1 dataset\constructors.xlsx"), null, true),
+				    constructors_Sheet = Source{[Item="constructors",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(constructors_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"constructorId", Int64.Type}, {"constructorRef", type text}, {"name", type text}, {"nationality", type text}, {"url", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

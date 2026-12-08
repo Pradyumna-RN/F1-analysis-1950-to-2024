@@ -1,0 +1,154 @@
+table sprint_results
+	lineageTag: fade2a75-f149-474e-b330-29eaee926435
+
+	column resultId
+		dataType: int64
+		formatString: 0
+		lineageTag: ce7508ba-5e05-402a-9a00-716aaa24f77f
+		summarizeBy: none
+		sourceColumn: resultId
+
+		annotation SummarizationSetBy = User
+
+	column raceId
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b0cd2fd-d6ed-4326-b7c7-18b20cd1b1b8
+		summarizeBy: none
+		sourceColumn: raceId
+
+		annotation SummarizationSetBy = Automatic
+
+	column driverId
+		dataType: int64
+		formatString: 0
+		lineageTag: bfad3f6a-533c-4e43-88f0-365b4e1668d4
+		summarizeBy: none
+		sourceColumn: driverId
+
+		annotation SummarizationSetBy = User
+
+	column constructorId
+		dataType: int64
+		formatString: 0
+		lineageTag: 2fee2f9b-ea9c-430a-a2d9-e297b7f3ba18
+		summarizeBy: none
+		sourceColumn: constructorId
+
+		annotation SummarizationSetBy = Automatic
+
+	column number
+		dataType: int64
+		formatString: 0
+		lineageTag: 84bf0fbb-311e-4199-b9d5-7707aae3ab3a
+		summarizeBy: none
+		sourceColumn: number
+
+		annotation SummarizationSetBy = User
+
+	column grid
+		dataType: int64
+		formatString: 0
+		lineageTag: aa4ab8ae-7784-44cd-a541-a484f1d6a868
+		summarizeBy: none
+		sourceColumn: grid
+
+		annotation SummarizationSetBy = User
+
+	column position
+		dataType: string
+		lineageTag: c9212a23-910a-4e45-ba35-6b71d1154753
+		summarizeBy: none
+		sourceColumn: position
+
+		annotation SummarizationSetBy = Automatic
+
+	column positionText
+		dataType: string
+		lineageTag: 0f90f72f-d0a5-4280-b416-a191e8d7c167
+		summarizeBy: none
+		sourceColumn: positionText
+
+		annotation SummarizationSetBy = Automatic
+
+	column positionOrder
+		dataType: int64
+		formatString: 0
+		lineageTag: c86d9250-1618-41a9-82c5-1c3baf129038
+		summarizeBy: none
+		sourceColumn: positionOrder
+
+		annotation SummarizationSetBy = User
+
+	column points
+		dataType: int64
+		formatString: 0
+		lineageTag: 7efd5685-ea5a-42f0-bc56-15e766ef03da
+		summarizeBy: none
+		sourceColumn: points
+
+		annotation SummarizationSetBy = User
+
+	column laps
+		dataType: int64
+		formatString: 0
+		lineageTag: 42677eea-07d7-43f2-a1d8-abf29498cabc
+		summarizeBy: none
+		sourceColumn: laps
+
+		annotation SummarizationSetBy = User
+
+	column time
+		dataType: string
+		lineageTag: 2d9cd50d-266d-4369-b607-ed76623d07d3
+		summarizeBy: none
+		sourceColumn: time
+
+		annotation SummarizationSetBy = Automatic
+
+	column milliseconds
+		dataType: string
+		lineageTag: c6f16932-2dcb-443d-bafc-0bfa27d7b307
+		summarizeBy: none
+		sourceColumn: milliseconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column fastestLap
+		dataType: string
+		lineageTag: 4d1edcfd-27e5-4d89-baa5-e2ad056157fb
+		summarizeBy: none
+		sourceColumn: fastestLap
+
+		annotation SummarizationSetBy = Automatic
+
+	column fastestLapTime
+		dataType: string
+		lineageTag: e2d6b674-677b-4a0a-82ca-e7b18d39d455
+		summarizeBy: none
+		sourceColumn: fastestLapTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column statusId
+		dataType: int64
+		formatString: 0
+		lineageTag: aeb715f9-f94d-447c-8190-a8ab3ecb176d
+		summarizeBy: none
+		sourceColumn: statusId
+
+		annotation SummarizationSetBy = Automatic
+
+	partition sprint_results = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\Downloads\f1 dataset\sprint_results.xlsx"), null, true),
+				    sprint_results_Sheet = Source{[Item="sprint_results",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(sprint_results_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"resultId", Int64.Type}, {"raceId", Int64.Type}, {"driverId", Int64.Type}, {"constructorId", Int64.Type}, {"number", Int64.Type}, {"grid", Int64.Type}, {"position", type any}, {"positionText", type any}, {"positionOrder", Int64.Type}, {"points", Int64.Type}, {"laps", Int64.Type}, {"time", type any}, {"milliseconds", type any}, {"fastestLap", type any}, {"fastestLapTime", type any}, {"statusId", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

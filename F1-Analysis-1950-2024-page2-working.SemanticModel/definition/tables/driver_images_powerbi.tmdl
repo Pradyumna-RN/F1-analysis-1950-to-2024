@@ -1,0 +1,81 @@
+table driver_images_powerbi
+	lineageTag: 3abda914-aa14-403c-8c6e-93ea1cf67dda
+
+	measure 'Driver Photo' =
+			
+			LOOKUPVALUE (
+			    'driver_images_powerbi'[imageUrl],
+			    'driver_images_powerbi'[driverId],
+			    COALESCE (
+			        SELECTEDVALUE ( 'drivers - Copy'[driverId] ),
+			        MAXX (
+			            TOPN (
+			                1,
+			                ALLSELECTED ( 'drivers - Copy'[driverId] ),
+			                CALCULATE ( SUM ( results[points] ) ),
+			                DESC
+			            ),
+			            'drivers - Copy'[driverId]
+			        )
+			    )
+			)
+		lineageTag: 14a07899-d756-4227-a333-b7e4f3e3fde3
+
+	column driverId
+		dataType: int64
+		formatString: 0
+		lineageTag: 912e01fb-3372-400a-99e8-b2516a7fb3e5
+		summarizeBy: none
+		sourceColumn: driverId
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 9945366d-5d6e-4c12-ba34-e1db9c8ea7aa
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column imageUrl
+		dataType: string
+		lineageTag: 2fb2de83-0031-44c1-a8a2-ec06efe5bcda
+		summarizeBy: none
+		sourceColumn: imageUrl
+
+		annotation SummarizationSetBy = Automatic
+
+	column hasImage
+		dataType: int64
+		formatString: 0
+		lineageTag: a9a3c77d-4b41-411b-a429-7184f5504b55
+		summarizeBy: sum
+		sourceColumn: hasImage
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: afd4729f-626b-4359-b373-87a5c7b97428
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition driver_images_powerbi = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\prady\.t3\scratch\2026-11-18-f1-dashboard-pbix-t3-context-ddc17f7c\driver_images_powerbi.csv"),[Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Filtered Rows" = Table.SelectRows(#"Promoted Headers", each try Number.FromText(Text.Trim(Text.From([driverId] ?? ""))) <> null otherwise false),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Filtered Rows",{{"driverId", Int64.Type}, {"name", type text}, {"imageUrl", type text}, {"hasImage", Int64.Type}, {"status", type text}}),
+				    #"Removed Null driverId" = Table.SelectRows(#"Changed Type", each [driverId] <> null)
+				in
+				    #"Removed Null driverId"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

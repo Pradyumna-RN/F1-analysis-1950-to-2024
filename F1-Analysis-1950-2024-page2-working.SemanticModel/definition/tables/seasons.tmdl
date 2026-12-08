@@ -1,0 +1,33 @@
+table seasons
+	lineageTag: 181f4bd1-dcbf-4df8-83f4-be6f2ad80baa
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: acbbb1f6-0ffe-41e5-b423-43e3d2af07dc
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column url
+		dataType: string
+		lineageTag: 0e65d827-a0bc-44ea-8de1-bfac362e2ca4
+		summarizeBy: none
+		sourceColumn: url
+
+		annotation SummarizationSetBy = Automatic
+
+	partition seasons = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\Downloads\f1 dataset\seasons.xlsx"), null, true),
+				    seasons_Sheet = Source{[Item="seasons",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(seasons_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"year", Int64.Type}, {"url", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

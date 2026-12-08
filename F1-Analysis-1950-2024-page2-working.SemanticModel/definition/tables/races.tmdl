@@ -1,0 +1,181 @@
+table races
+	lineageTag: de390520-e9c9-4917-a92f-0a0a147be6eb
+
+	column raceId
+		dataType: int64
+		formatString: 0
+		lineageTag: 51ac00df-c488-47b9-9a6e-5efb333af7f1
+		summarizeBy: none
+		sourceColumn: raceId
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 184f87b4-9ed6-48d1-bbee-4b1ed27f6e2c
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column round
+		dataType: int64
+		formatString: 0
+		lineageTag: 06754d3e-a34e-442b-bcd5-be60d1b17d79
+		summarizeBy: none
+		sourceColumn: round
+
+		annotation SummarizationSetBy = User
+
+	column circuitId
+		dataType: int64
+		formatString: 0
+		lineageTag: bec5353c-7a1c-4076-8e1d-bd1d3eb7c121
+		summarizeBy: none
+		sourceColumn: circuitId
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: e2c4852b-dcce-43c4-b9ac-4188f2271a21
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4728b748-06d6-4444-92ce-d466629685f8
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: 82293afb-91d2-4549-a6e6-6586d1c0faec
+			defaultHierarchy: LocalDateTable_c97947ab-c090-435d-b0ac-904539f7659f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column time
+		dataType: string
+		lineageTag: cce4d508-2b48-435f-bf4b-e9b1f665e80c
+		summarizeBy: none
+		sourceColumn: time
+
+		annotation SummarizationSetBy = Automatic
+
+	column url
+		dataType: string
+		lineageTag: 92d81bf5-28dc-4cd6-b419-f9bc1ccc4ce6
+		summarizeBy: none
+		sourceColumn: url
+
+		annotation SummarizationSetBy = Automatic
+
+	column fp1_date
+		dataType: string
+		lineageTag: bb35d936-1f13-43e6-b557-c28f88dd88b7
+		summarizeBy: none
+		sourceColumn: fp1_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column fp1_time
+		dataType: string
+		lineageTag: 18dde06f-2dc2-4eda-8218-f478b7110f60
+		summarizeBy: none
+		sourceColumn: fp1_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column fp2_date
+		dataType: string
+		lineageTag: 2c9db715-5f7c-471d-ab77-73e5c11d2611
+		summarizeBy: none
+		sourceColumn: fp2_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column fp2_time
+		dataType: string
+		lineageTag: 43388c3b-f90e-4106-aba6-27a43aeeb897
+		summarizeBy: none
+		sourceColumn: fp2_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column fp3_date
+		dataType: string
+		lineageTag: 05894613-5104-48c8-86d4-7fe426c33bf7
+		summarizeBy: none
+		sourceColumn: fp3_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column fp3_time
+		dataType: string
+		lineageTag: 7960f049-c978-404f-af2f-5b92943ba43b
+		summarizeBy: none
+		sourceColumn: fp3_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column quali_date
+		dataType: string
+		lineageTag: 207f5dc2-17a4-4290-b72e-7a6a30988af2
+		summarizeBy: none
+		sourceColumn: quali_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column quali_time
+		dataType: string
+		lineageTag: 601d1424-8f22-4abb-b2ed-09d8b3d0a4a3
+		summarizeBy: none
+		sourceColumn: quali_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column sprint_date
+		dataType: string
+		lineageTag: 9d394216-1817-443b-a39f-67156a3954b3
+		summarizeBy: none
+		sourceColumn: sprint_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column sprint_time
+		dataType: string
+		lineageTag: 85919b35-f683-4013-8ff0-29f3e4d70f87
+		summarizeBy: none
+		sourceColumn: sprint_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column Decade = INT(races[year] / 10) * 10
+		formatString: 0
+		lineageTag: c8d6091b-0c21-4bed-bc87-dbbd4cdf02a0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition races = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\Downloads\f1 dataset\races.xlsx"), null, true),
+				    races_Sheet = Source{[Item="races",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(races_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"raceId", Int64.Type}, {"year", Int64.Type}, {"round", Int64.Type}, {"circuitId", Int64.Type}, {"name", type text}, {"date", type date}, {"time", type any}, {"url", type text}, {"fp1_date", type text}, {"fp1_time", type text}, {"fp2_date", type text}, {"fp2_time", type text}, {"fp3_date", type text}, {"fp3_time", type text}, {"quali_date", type text}, {"quali_time", type text}, {"sprint_date", type text}, {"sprint_time", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

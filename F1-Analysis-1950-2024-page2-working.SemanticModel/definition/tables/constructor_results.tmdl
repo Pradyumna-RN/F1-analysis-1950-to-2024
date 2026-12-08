@@ -1,0 +1,60 @@
+table constructor_results
+	lineageTag: eadab777-d305-4273-867c-18d205169f26
+
+	column constructorResultsId
+		dataType: int64
+		formatString: 0
+		lineageTag: 31db2091-d1f3-4d46-91d5-1cb0fe18d6fe
+		summarizeBy: none
+		sourceColumn: constructorResultsId
+
+		annotation SummarizationSetBy = User
+
+	column raceId
+		dataType: int64
+		formatString: 0
+		lineageTag: 77cf813c-97d8-40de-8e4b-11a6e1912b52
+		summarizeBy: none
+		sourceColumn: raceId
+
+		annotation SummarizationSetBy = Automatic
+
+	column constructorId
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d580ad1-9ed6-42eb-bfd1-78b11e34981a
+		summarizeBy: none
+		sourceColumn: constructorId
+
+		annotation SummarizationSetBy = Automatic
+
+	column points
+		dataType: int64
+		formatString: 0
+		lineageTag: c2d9e0f6-e580-47fd-974f-ee5105d35b74
+		summarizeBy: none
+		sourceColumn: points
+
+		annotation SummarizationSetBy = User
+
+	column status
+		dataType: string
+		lineageTag: a33a8d0a-a579-448e-a7b7-5a4f0b89d54b
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition constructor_results = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\Downloads\f1 dataset\constructor_results.xlsx"), null, true),
+				    constructor_results_Sheet = Source{[Item="constructor_results",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(constructor_results_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"constructorResultsId", Int64.Type}, {"raceId", Int64.Type}, {"constructorId", Int64.Type}, {"points", Int64.Type}, {"status", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

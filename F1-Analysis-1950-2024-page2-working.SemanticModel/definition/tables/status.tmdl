@@ -1,0 +1,33 @@
+table status
+	lineageTag: ec1801a4-29d6-448d-82c0-aeae683782be
+
+	column statusId
+		dataType: int64
+		formatString: 0
+		lineageTag: cfa9990f-bf38-4296-aef0-c005479f5930
+		summarizeBy: none
+		sourceColumn: statusId
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: b6471551-e848-4794-a553-68bce6651513
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition status = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\Downloads\f1 dataset\status.xlsx"), null, true),
+				    status_Sheet = Source{[Item="status",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(status_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"statusId", Int64.Type}, {"status", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,121 @@
+table qualifying
+	lineageTag: e66a7729-fd43-4865-bac7-903bd768ef14
+
+	measure 'Avg Quali Position' = AVERAGE(qualifying[position])
+		formatString: 0.0
+		lineageTag: 95fc5df4-2d61-4e06-9bfe-577ec5c4dfd6
+
+	measure 'Quali H2H Wins' =
+			SUMX(
+			    qualifying,
+			    VAR r = qualifying[raceId]
+			    VAR c = qualifying[constructorId]
+			    VAR d = qualifying[driverId]
+			    VAR me = qualifying[position]
+			    VAR mate =
+			        MINX(
+			            FILTER(
+			                ALL(qualifying),
+			                qualifying[raceId] = r
+			                    && qualifying[constructorId] = c
+			                    && qualifying[driverId] <> d
+			            ),
+			            qualifying[position]
+			        )
+			    RETURN IF(NOT ISBLANK(mate) && me < mate, 1, 0)
+			)
+		formatString: 0
+		lineageTag: 4f0aba11-9d70-429e-bd64-2df8b3961cb1
+
+	column qualifyId
+		dataType: int64
+		formatString: 0
+		lineageTag: 70092153-e998-4735-b102-7a1265af0219
+		summarizeBy: none
+		sourceColumn: qualifyId
+
+		annotation SummarizationSetBy = User
+
+	column raceId
+		dataType: int64
+		formatString: 0
+		lineageTag: cc5c0856-ba91-4162-914a-222b8b3e7f3d
+		summarizeBy: none
+		sourceColumn: raceId
+
+		annotation SummarizationSetBy = Automatic
+
+	column driverId
+		dataType: int64
+		formatString: 0
+		lineageTag: 11d29698-7b8d-41d7-961f-1475525e600e
+		summarizeBy: none
+		sourceColumn: driverId
+
+		annotation SummarizationSetBy = User
+
+	column constructorId
+		dataType: int64
+		formatString: 0
+		lineageTag: 0bf9388b-79b1-4e23-9f87-3e4ca50617a9
+		summarizeBy: none
+		sourceColumn: constructorId
+
+		annotation SummarizationSetBy = Automatic
+
+	column number
+		dataType: int64
+		formatString: 0
+		lineageTag: 87fd3d6c-ca80-46b6-9625-5f1724957866
+		summarizeBy: none
+		sourceColumn: number
+
+		annotation SummarizationSetBy = User
+
+	column position
+		dataType: int64
+		formatString: 0
+		lineageTag: acc11e26-2f2a-49da-9107-50d1f7697328
+		summarizeBy: none
+		sourceColumn: position
+
+		annotation SummarizationSetBy = User
+
+	column q1
+		dataType: string
+		lineageTag: 12688cf2-98d7-423c-a6df-5a98d6f4cfe9
+		summarizeBy: none
+		sourceColumn: q1
+
+		annotation SummarizationSetBy = Automatic
+
+	column q2
+		dataType: string
+		lineageTag: 3e72736b-03a9-4de7-8338-3de286ddca21
+		summarizeBy: none
+		sourceColumn: q2
+
+		annotation SummarizationSetBy = Automatic
+
+	column q3
+		dataType: string
+		lineageTag: 71a65a7c-e0c1-4b88-8665-6fd30ce356ad
+		summarizeBy: none
+		sourceColumn: q3
+
+		annotation SummarizationSetBy = Automatic
+
+	partition qualifying = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\Downloads\f1 dataset\qualifying.xlsx"), null, true),
+				    qualifying_Sheet = Source{[Item="qualifying",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(qualifying_Sheet, [PromoteAllScalars=true]),
+				    #"Replaced Null Token" = Table.ReplaceValue(#"Promoted Headers","\N",null,Replacer.ReplaceValue,{"q1","q2","q3"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Replaced Null Token",{{"qualifyId", Int64.Type}, {"raceId", Int64.Type}, {"driverId", Int64.Type}, {"constructorId", Int64.Type}, {"number", Int64.Type}, {"position", Int64.Type}, {"q1", type any}, {"q2", type any}, {"q3", type any}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

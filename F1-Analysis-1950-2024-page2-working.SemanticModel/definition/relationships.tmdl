@@ -1,0 +1,125 @@
+relationship 82293afb-91d2-4549-a6e6-6586d1c0faec
+	joinOnDateBehavior: datePartOnly
+	fromColumn: races.date
+	toColumn: LocalDateTable_c97947ab-c090-435d-b0ac-904539f7659f.Date
+
+relationship AutoDetected_ed2986f6-2e8d-4266-88e3-08cd1f7539bd
+	fromColumn: races.circuitId
+	toColumn: res.circuitId
+
+relationship AutoDetected_c68f7fcb-3bbd-424f-b478-8dd76d6ae250
+	fromColumn: constructor_results.raceId
+	toColumn: races.raceId
+
+relationship AutoDetected_940e4d27-8c17-4d94-953f-613a0c6a562c
+	fromColumn: constructor_results.constructorId
+	toColumn: constructors.constructorId
+
+relationship AutoDetected_0e81e499-83ed-4e57-bcc3-506b66fccd47
+	fromColumn: driver_standings.raceId
+	toColumn: races.raceId
+
+relationship AutoDetected_6ac1861c-8945-4fc0-ba2c-5fc101747990
+	fromColumn: constructor_standing.raceId
+	toColumn: races.raceId
+
+relationship AutoDetected_12b30e7e-2a62-4905-9630-3502d12d3036
+	fromColumn: constructor_standing.constructorId
+	toColumn: constructors.constructorId
+
+relationship 600efd2c-5f9d-4523-9a86-91d672aeef13
+	joinOnDateBehavior: datePartOnly
+	fromColumn: lap_times.time
+	toColumn: LocalDateTable_ef1f1db8-8f3a-4f7d-a6f8-d60f5e9ea4b7.Date
+
+relationship AutoDetected_4fef3688-2c03-4ac3-9b85-50f7e4277522
+	fromColumn: lap_times.raceId
+	toColumn: races.raceId
+
+relationship 4a1bf4b3-becc-4e7a-8a8a-6f9866f7c51e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: pit_stops.time
+	toColumn: LocalDateTable_4042cb51-06ba-4d26-9021-d4f6714333de.Date
+
+relationship AutoDetected_c832dfec-6604-4d10-92a2-3041f208f807
+	fromColumn: pit_stops.raceId
+	toColumn: races.raceId
+
+relationship AutoDetected_11e47db7-7c98-479c-af9a-13400911e377
+	fromColumn: qualifying.raceId
+	toColumn: races.raceId
+
+relationship AutoDetected_8ece8ab9-859d-4d8f-90ce-7cf27c1e4c94
+	fromColumn: qualifying.constructorId
+	toColumn: constructors.constructorId
+
+relationship AutoDetected_c1924df8-b121-4bec-be55-c1a2b1f0a339
+	fromColumn: races.year
+	toColumn: seasons.year
+
+relationship AutoDetected_c66a98b6-f4a2-4fd6-a28b-8cffb8cc7bfe
+	fromColumn: results.raceId
+	toColumn: races.raceId
+
+relationship AutoDetected_b1e26520-5d8d-432a-b31f-57d84ccd5ed4
+	fromColumn: results.constructorId
+	toColumn: constructors.constructorId
+
+relationship AutoDetected_9754a835-963e-4afa-9b33-6cee0a1b86ed
+	fromColumn: sprint_results.raceId
+	toColumn: races.raceId
+
+relationship AutoDetected_6b8df4f0-8d13-42da-b5ab-d275e45db29a
+	fromColumn: sprint_results.constructorId
+	toColumn: constructors.constructorId
+
+relationship AutoDetected_677ba455-6a55-418e-bfd2-489ed4e44155
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: sprint_results.resultId
+	toColumn: results.resultId
+
+relationship AutoDetected_d0dee2dd-b21c-4091-9018-bfcea43909a3
+	fromColumn: results.statusId
+	toColumn: status.statusId
+
+relationship AutoDetected_ada0ebc0-4da5-49fe-9281-dc268ab2bdb5
+	fromColumn: sprint_results.statusId
+	toColumn: status.statusId
+
+relationship 863d4315-185b-45da-ae1e-f59bb2ed9d60
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'drivers - Copy'.dob
+	toColumn: LocalDateTable_82463f30-e92a-4809-93b1-96039a7a58da.Date
+
+relationship AutoDetected_65494448-47c6-4ec6-abd5-39b585265875
+	fromColumn: driver_standings.driverId
+	toColumn: 'drivers - Copy'.driverId
+
+relationship AutoDetected_4e115c60-c3f2-46ac-89df-3e800eded27b
+	fromColumn: lap_times.driverId
+	toColumn: 'drivers - Copy'.driverId
+
+relationship AutoDetected_0c021261-f4e3-4aa6-8f12-c2af0dd199d9
+	fromColumn: pit_stops.driverId
+	toColumn: 'drivers - Copy'.driverId
+
+relationship AutoDetected_306679bd-08a8-4efc-bf32-688e16ca7f57
+	fromColumn: qualifying.driverId
+	toColumn: 'drivers - Copy'.driverId
+
+relationship AutoDetected_ca1b7972-1c30-414c-9334-b4bfc20449a7
+	fromColumn: results.driverId
+	toColumn: 'drivers - Copy'.driverId
+
+relationship AutoDetected_f4f1d777-8e34-4c88-8f9f-6576b8396083
+	fromColumn: sprint_results.driverId
+	toColumn: 'drivers - Copy'.driverId
+
+relationship AutoDetected_01b279b4-720a-493d-a925-f01f1af1402d
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: driver_images_powerbi.driverId
+	toColumn: 'drivers - Copy'.driverId
+

@@ -1,0 +1,125 @@
+table 'drivers - Copy'
+	lineageTag: 8eca110b-1a1a-446c-8165-9b7423ad71c3
+
+	measure 'Driver Banner' =
+			
+			LOOKUPVALUE (
+			    'drivers - Copy'[Driver Name],
+			    'drivers - Copy'[driverId],
+			    COALESCE (
+			        SELECTEDVALUE ( 'drivers - Copy'[driverId] ),
+			        MAXX (
+			            TOPN (
+			                1,
+			                ALLSELECTED ( 'drivers - Copy'[driverId] ),
+			                CALCULATE ( SUM ( results[points] ) ),
+			                DESC
+			            ),
+			            'drivers - Copy'[driverId]
+			        )
+			    )
+			)
+		lineageTag: c9f29774-1616-4b02-ae9f-c543ffe1719a
+
+	column driverId
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d124203-30e6-471d-9192-73ad31606dd4
+		summarizeBy: none
+		sourceColumn: driverId
+
+		annotation SummarizationSetBy = Automatic
+
+	column driverRef
+		dataType: string
+		lineageTag: 64d74b42-48da-4d25-a2bc-537bf643b8a1
+		summarizeBy: none
+		sourceColumn: driverRef
+
+		annotation SummarizationSetBy = Automatic
+
+	column number
+		dataType: string
+		lineageTag: a9e71de0-baf5-4683-982f-f414a07d2d5c
+		summarizeBy: none
+		sourceColumn: number
+
+		annotation SummarizationSetBy = Automatic
+
+	column code
+		dataType: string
+		lineageTag: ed5ae7b1-4a4f-4db2-86b9-584c440adc40
+		summarizeBy: none
+		sourceColumn: code
+
+		annotation SummarizationSetBy = Automatic
+
+	column forename
+		dataType: string
+		lineageTag: 799ff3cc-eacc-4733-99e9-f0782027847a
+		summarizeBy: none
+		sourceColumn: forename
+
+		annotation SummarizationSetBy = Automatic
+
+	column surname
+		dataType: string
+		lineageTag: 454da236-6f6f-4507-b375-868582c9b318
+		summarizeBy: none
+		sourceColumn: surname
+
+		annotation SummarizationSetBy = Automatic
+
+	column dob
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ca0f0043-fab4-4af9-a7b5-e72070c428e0
+		summarizeBy: none
+		sourceColumn: dob
+
+		variation Variation
+			isDefault
+			relationship: 863d4315-185b-45da-ae1e-f59bb2ed9d60
+			defaultHierarchy: LocalDateTable_82463f30-e92a-4809-93b1-96039a7a58da.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column nationality
+		dataType: string
+		lineageTag: c496e1a2-69ed-40df-8fa3-cd3cc5a334bd
+		summarizeBy: none
+		sourceColumn: nationality
+
+		annotation SummarizationSetBy = Automatic
+
+	column url
+		dataType: string
+		lineageTag: 2358d443-0d21-4b94-8ea6-65e909e8736f
+		summarizeBy: none
+		sourceColumn: url
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Driver Name' = CONCATENATE('drivers - Copy'[forename], " " & 'drivers - Copy'[surname])
+		lineageTag: 6b727d35-fe50-432c-afaa-25193fac208d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'drivers - Copy' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Downloads\drivers.csv"),[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Replaced Null Token" = Table.ReplaceValue(#"Promoted Headers","\N",null,Replacer.ReplaceValue,{"number","code"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Replaced Null Token",{{"driverId", Int64.Type}, {"driverRef", type text}, {"number", type text}, {"code", type text}, {"forename", type text}, {"surname", type text}, {"dob", type date}, {"nationality", type text}, {"url", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

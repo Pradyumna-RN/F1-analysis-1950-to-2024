@@ -1,0 +1,37 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["races","res","constructor_results","constructor_standings","constructors","driver_standings","constructor_standing","lap_times","pit_stops","qualifying","seasons","results","sprint_results","status","drivers - Copy","driver_images_powerbi"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table races
+ref table DateTableTemplate_fbb43d3e-a3fe-48cd-9d64-6a9f0fe3debe
+ref table LocalDateTable_c97947ab-c090-435d-b0ac-904539f7659f
+ref table res
+ref table constructor_results
+ref table constructors
+ref table driver_standings
+ref table constructor_standing
+ref table lap_times
+ref table LocalDateTable_ef1f1db8-8f3a-4f7d-a6f8-d60f5e9ea4b7
+ref table pit_stops
+ref table LocalDateTable_4042cb51-06ba-4d26-9021-d4f6714333de
+ref table qualifying
+ref table seasons
+ref table results
+ref table sprint_results
+ref table status
+ref table 'drivers - Copy'
+ref table LocalDateTable_82463f30-e92a-4809-93b1-96039a7a58da
+ref table driver_images_powerbi
+
+ref cultureInfo en-US
+

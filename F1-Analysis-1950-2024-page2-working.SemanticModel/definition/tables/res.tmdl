@@ -1,0 +1,107 @@
+table res
+	lineageTag: e9981f3f-8600-40ff-b2f1-0864b104399a
+
+	measure 'Total Points' =
+			
+			CALCULATE( SUM(sprint_results[points]) ) +
+			CALCULATE( SUM(results[points]) )
+		formatString: 0
+		lineageTag: 9d03edd5-d900-408a-91ad-1b3c45de16ad
+
+	column circuitId
+		dataType: int64
+		formatString: 0
+		lineageTag: 672fea3e-baf0-4ad1-bc83-7a18f5bed1b5
+		summarizeBy: none
+		sourceColumn: circuitId
+
+		annotation SummarizationSetBy = Automatic
+
+	column circuitRef
+		dataType: string
+		lineageTag: 98d6f0f3-99ce-4927-85ee-b848640b33cb
+		summarizeBy: none
+		sourceColumn: circuitRef
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: cbce4f23-a321-4882-a23d-cba2b2f46a0f
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column location
+		dataType: string
+		lineageTag: a89e1315-4b7c-4439-9d05-6da1e088b5d8
+		summarizeBy: none
+		sourceColumn: location
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: 148071aa-e3cf-4abc-8547-e9bb1226e9f8
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column lat
+		dataType: double
+		lineageTag: a6f59743-8982-412b-81f9-a5aa4e9da284
+		summarizeBy: none
+		sourceColumn: lat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lng
+		dataType: double
+		lineageTag: 61123ad0-9dbd-45c8-b9f2-66474634ad90
+		summarizeBy: none
+		sourceColumn: lng
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column alt
+		dataType: int64
+		formatString: 0
+		lineageTag: d12a7782-c914-47c7-b477-8b7b8c5685bb
+		summarizeBy: none
+		sourceColumn: alt
+
+		annotation SummarizationSetBy = Automatic
+
+	column url
+		dataType: string
+		lineageTag: 3725e882-5706-4158-b564-886e9e93bd74
+		summarizeBy: none
+		sourceColumn: url
+
+		annotation SummarizationSetBy = Automatic
+
+	partition res = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\Downloads\f1 dataset\circuits.xlsx"), null, true),
+				    circuits_Sheet = Source{[Item="circuits",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(circuits_Sheet, [PromoteAllScalars=true]),
+				    #"Fixed name" = Table.TransformColumns(#"Promoted Headers", {
+				        {"name", each if _ = null then _ else List.Accumulate({{"??","?"},{"??","?"},{"??","?"},{"??","?"},{"??","?"},{"??","?"},{"??","?"},{"??","?"},{"??","?"},{"??","?"},{"??","-"},{"?",""}}, Text.From(_), (s,c) => Text.Replace(s,c{0},c{1})), type text},
+				        {"location", each if _ = null then _ else List.Accumulate({{"??","?"},{"??","?"},{"??","?"},{"??","?"},{"??","?"},{"??","?"},{"??","?"},{"??","?"},{"??","?"},{"??","?"},{"??","-"},{"?",""}}, Text.From(_), (s,c) => Text.Replace(s,c{0},c{1})), type text},
+				        {"circuitRef", each if _ = null then _ else List.Accumulate({{"??","?"},{"??","?"},{"??","?"},{"??","?"},{"??","?"},{"??","?"},{"??","?"},{"??","?"},{"??","?"},{"??","?"},{"??","-"},{"?",""}}, Text.From(_), (s,c) => Text.Replace(s,c{0},c{1})), type text},
+				        {"country", each if _ = null then _ else List.Accumulate({{"??","?"},{"??","?"},{"??","?"},{"??","?"},{"??","?"},{"??","?"},{"??","?"},{"??","?"},{"??","?"},{"??","?"},{"??","-"},{"?",""}}, Text.From(_), (s,c) => Text.Replace(s,c{0},c{1})), type text}
+				    }),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Fixed name",{{"circuitId", Int64.Type}, {"circuitRef", type text}, {"name", type text}, {"location", type text}, {"country", type text}, {"lat", type number}, {"lng", type number}, {"alt", Int64.Type}, {"url", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

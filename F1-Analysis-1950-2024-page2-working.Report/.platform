@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "F1-Analysis-1950-2024-page2-working"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7e0cf705-a28e-4b73-86e3-755dd7c24f48"
+  }
+}

@@ -1,0 +1,75 @@
+table lap_times
+	lineageTag: 929579e6-7294-4629-b415-a22bc2b7a83b
+
+	column raceId
+		dataType: int64
+		formatString: 0
+		lineageTag: 24ad0a6d-8f8e-466c-a53a-1b5bd67c6a37
+		summarizeBy: none
+		sourceColumn: raceId
+
+		annotation SummarizationSetBy = Automatic
+
+	column driverId
+		dataType: int64
+		formatString: 0
+		lineageTag: a6d300bb-1698-4693-a03d-03202f6e480b
+		summarizeBy: none
+		sourceColumn: driverId
+
+		annotation SummarizationSetBy = User
+
+	column lap
+		dataType: int64
+		formatString: 0
+		lineageTag: 3f9dace4-fc42-4c22-9d89-e277071e7624
+		summarizeBy: none
+		sourceColumn: lap
+
+		annotation SummarizationSetBy = User
+
+	column position
+		dataType: int64
+		formatString: 0
+		lineageTag: 216726d1-211a-4403-bb08-775a23008cf6
+		summarizeBy: none
+		sourceColumn: position
+
+		annotation SummarizationSetBy = User
+
+	column time
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0018d3dc-0f2a-4b28-ab26-51015e913c00
+		summarizeBy: none
+		sourceColumn: time
+
+		variation Variation
+			isDefault
+			relationship: 600efd2c-5f9d-4523-9a86-91d672aeef13
+			defaultHierarchy: LocalDateTable_ef1f1db8-8f3a-4f7d-a6f8-d60f5e9ea4b7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column milliseconds
+		dataType: int64
+		formatString: 0
+		lineageTag: a9705303-e03b-438e-bbf9-550a070dedc9
+		summarizeBy: none
+		sourceColumn: milliseconds
+
+		annotation SummarizationSetBy = User
+
+	partition lap_times = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\Downloads\f1 dataset\lap_times.xlsx"), null, true),
+				    lap_times_Sheet = Source{[Item="lap_times",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(lap_times_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"raceId", Int64.Type}, {"driverId", Int64.Type}, {"lap", Int64.Type}, {"position", Int64.Type}, {"time", type datetime}, {"milliseconds", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

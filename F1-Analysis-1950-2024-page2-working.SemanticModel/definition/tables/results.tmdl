@@ -1,0 +1,248 @@
+table results
+	lineageTag: 1616d335-4d80-46c8-8910-6a0d3da4ac42
+
+	measure 'Completion %' = DIVIDE(SUM('results'[Is Finished]), COUNT('results'[resultId]), 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 0dd37373-a353-4baa-976a-64039c266f16
+
+	measure 'Accident %' = DIVIDE(SUM('results'[Is Accident]), COUNT('results'[resultId]), 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6a7e28bd-9387-457c-8552-b8f2f6d4fe6c
+
+	measure 'Race Wins' = CALCULATE(COUNT('results'[resultId]), 'results'[positionOrder] = 1)
+		formatString: 0
+		lineageTag: 692f808a-b508-4073-bda1-047c6b3d12e4
+
+	measure 'Win %' =
+			
+			VAR TotalRaces = COUNT('results'[resultId])
+			VAR TotalWins = CALCULATE(COUNT('results'[resultId]), 'results'[positionOrder] = 1)
+			RETURN
+			DIVIDE(TotalWins, TotalRaces, 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: eca796df-b385-44fa-b55d-d39bd8da448d
+
+	measure 'Total Races' = COUNT('results'[resultId])
+		formatString: 0
+		lineageTag: 09c21b78-a335-4c40-9b47-f1b630ee1ccb
+
+	measure 'Grid Win %' =
+			DIVIDE(
+			    CALCULATE(DISTINCTCOUNT(results[raceId]), KEEPFILTERS(results[positionOrder] = 1)),
+			    DISTINCTCOUNT(results[raceId])
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 2c516bde-71de-4f21-9a43-4b4bd67eece3
+
+	measure 'Pole Win %' = CALCULATE([Grid Win %], results[grid] = 1)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: dca62b1a-f97f-4ecc-a174-b09946f416c2
+
+	measure 'Pole Races' = CALCULATE(DISTINCTCOUNT(results[raceId]), results[grid] = 1)
+		formatString: 0
+		lineageTag: 3d1e28c5-6e60-4b2f-af15-64b6dbfd67b5
+
+	measure 'Retirement %' = DIVIDE(SUM(results[Retired]), SUM(results[Started]))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 1dfb4ac1-a1e8-4416-bb02-970d49bef866
+
+	measure 'Race Points' = SUM(results[points])
+		formatString: 0
+		lineageTag: 822b6a4c-6833-4057-a84c-ce86deedf0e5
+
+	column resultId
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ab41f6d-4ac6-47fe-af66-5a82106985ce
+		summarizeBy: none
+		sourceColumn: resultId
+
+		annotation SummarizationSetBy = User
+
+	column raceId
+		dataType: int64
+		formatString: 0
+		lineageTag: a976be62-bed6-42ac-bf1c-88fd302cd4f8
+		summarizeBy: none
+		sourceColumn: raceId
+
+		annotation SummarizationSetBy = Automatic
+
+	column driverId
+		dataType: int64
+		formatString: 0
+		lineageTag: 7def5c0c-d13c-460c-b591-7aa2bf4c8a2d
+		summarizeBy: none
+		sourceColumn: driverId
+
+		annotation SummarizationSetBy = User
+
+	column constructorId
+		dataType: int64
+		formatString: 0
+		lineageTag: 99008e88-d67d-4a80-8b6f-78adbadca031
+		summarizeBy: none
+		sourceColumn: constructorId
+
+		annotation SummarizationSetBy = Automatic
+
+	column number
+		dataType: int64
+		formatString: 0
+		lineageTag: a13ab3d5-67f5-48a6-aa77-5ed73c878929
+		summarizeBy: none
+		sourceColumn: number
+
+		annotation SummarizationSetBy = User
+
+	column grid
+		dataType: int64
+		formatString: 0
+		lineageTag: dce3fc39-931e-4c14-9452-ac339f0a302d
+		summarizeBy: none
+		sourceColumn: grid
+
+		annotation SummarizationSetBy = User
+
+	column position
+		dataType: string
+		lineageTag: fe202a1b-8ed7-4324-96ea-2da7166967a9
+		summarizeBy: none
+		sourceColumn: position
+
+		annotation SummarizationSetBy = Automatic
+
+	column positionText
+		dataType: string
+		lineageTag: 6c6e4bf0-9c2a-4075-9e0c-195433c26bd3
+		summarizeBy: none
+		sourceColumn: positionText
+
+		annotation SummarizationSetBy = Automatic
+
+	column positionOrder
+		dataType: int64
+		formatString: 0
+		lineageTag: df3973db-d3f7-4223-a75d-d8677a18494b
+		summarizeBy: none
+		sourceColumn: positionOrder
+
+		annotation SummarizationSetBy = User
+
+	column points
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a795494-18a7-4b7a-9f90-b5d23894f539
+		summarizeBy: none
+		sourceColumn: points
+
+		annotation SummarizationSetBy = User
+
+	column laps
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ac47252-13b0-4a24-901e-a8dab1f495d3
+		summarizeBy: none
+		sourceColumn: laps
+
+		annotation SummarizationSetBy = User
+
+	column time
+		dataType: string
+		lineageTag: f2e4ed30-8adc-4b1b-b8fa-f26fd2f64d6e
+		summarizeBy: none
+		sourceColumn: time
+
+		annotation SummarizationSetBy = Automatic
+
+	column milliseconds
+		dataType: string
+		lineageTag: 30b17a8e-1637-4f74-9f7d-89fd60c4f9f1
+		summarizeBy: none
+		sourceColumn: milliseconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column fastestLap
+		dataType: string
+		lineageTag: cff4d153-e40a-4d77-a6ab-4a32401265f8
+		summarizeBy: none
+		sourceColumn: fastestLap
+
+		annotation SummarizationSetBy = Automatic
+
+	column rank
+		dataType: string
+		lineageTag: 97afdb98-d93a-454c-95c3-1daaf3319913
+		summarizeBy: none
+		sourceColumn: rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column fastestLapTime
+		dataType: string
+		lineageTag: 7973bb06-b851-4007-819f-9695e1667dba
+		summarizeBy: none
+		sourceColumn: fastestLapTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column fastestLapSpeed
+		dataType: string
+		lineageTag: 37a77c66-bd62-419f-9666-2b6ac4f12a88
+		summarizeBy: none
+		sourceColumn: fastestLapSpeed
+
+		annotation SummarizationSetBy = Automatic
+
+	column statusId
+		dataType: int64
+		formatString: 0
+		lineageTag: 90d85ba0-2b6d-40fa-a944-5b0cf6bbccec
+		summarizeBy: none
+		sourceColumn: statusId
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Finished' = IF(RELATED('status'[status]) = "Finished" || LEFT(RELATED('status'[status]), 1) = "+", 1, 0)
+		formatString: 0
+		lineageTag: d1fab3e6-a024-4dab-b7af-6cb609700060
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Accident' = IF(RELATED('status'[status]) IN {"Accident", "Collision", "Spun off"}, 1, 0)
+		formatString: 0
+		lineageTag: 47a97fd6-7f60-4ede-8219-22b1b56b768d
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Started = VAR s = RELATED('status'[status]) RETURN IF(s IN {"Did not qualify", "Did not prequalify", "Withdrew", "Did not start"}, 0, 1)
+		formatString: 0
+		lineageTag: 0d186886-b049-4e95-a614-71f5fca70ea6
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Retired = VAR s = RELATED('status'[status]) RETURN IF(results[Started] = 1 && s <> "Finished" && s <> "Disqualified" && NOT(LEFT(s, 1) = "+" && CONTAINSSTRING(s, "Lap")), 1, 0)
+		formatString: 0
+		lineageTag: bea3aa7a-a1ca-4638-aab6-b27ca54e6f82
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition results = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\Downloads\f1 dataset\results.xlsx"), null, true),
+				    results_Sheet = Source{[Item="results",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(results_Sheet, [PromoteAllScalars=true]),
+				    #"Replaced Null Token" = Table.ReplaceValue(#"Promoted Headers","\N",null,Replacer.ReplaceValue,{"position","milliseconds","fastestLap","rank","fastestLapTime","fastestLapSpeed","number","time"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Replaced Null Token",{{"resultId", Int64.Type}, {"raceId", Int64.Type}, {"driverId", Int64.Type}, {"constructorId", Int64.Type}, {"number", Int64.Type}, {"grid", Int64.Type}, {"position", type any}, {"positionText", type any}, {"positionOrder", Int64.Type}, {"points", Int64.Type}, {"laps", Int64.Type}, {"time", type any}, {"milliseconds", type any}, {"fastestLap", type any}, {"rank", type any}, {"fastestLapTime", type any}, {"fastestLapSpeed", type any}, {"statusId", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

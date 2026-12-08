@@ -1,0 +1,82 @@
+table driver_standings
+	lineageTag: a28c37bc-d429-43f4-81d3-3aa9f650485b
+
+	column driverStandingsId
+		dataType: int64
+		formatString: 0
+		lineageTag: 39a89200-164f-457d-af57-1489ea0d7ab5
+		summarizeBy: none
+		sourceColumn: driverStandingsId
+
+		annotation SummarizationSetBy = User
+
+	column raceId
+		dataType: int64
+		formatString: 0
+		lineageTag: 00ba73b3-afd4-4981-95c5-63b4cb77378a
+		summarizeBy: none
+		sourceColumn: raceId
+
+		annotation SummarizationSetBy = Automatic
+
+	column driverId
+		dataType: int64
+		formatString: 0
+		lineageTag: 24e90a4e-ca5b-468e-b66b-d41a669be372
+		summarizeBy: none
+		sourceColumn: driverId
+
+		annotation SummarizationSetBy = User
+
+	column points
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ea6ddff-7c7b-4163-896c-e7677d6a48bf
+		summarizeBy: none
+		sourceColumn: points
+
+		annotation SummarizationSetBy = User
+
+	column position
+		dataType: int64
+		formatString: 0
+		lineageTag: c9be152e-2d0c-40cb-87fc-d53eef1fc76e
+		summarizeBy: none
+		sourceColumn: position
+
+		annotation SummarizationSetBy = User
+
+	column positionText
+		dataType: int64
+		formatString: 0
+		lineageTag: db2f5878-48c8-4355-9b8f-70577fc7b8af
+		summarizeBy: none
+		sourceColumn: positionText
+
+		annotation SummarizationSetBy = User
+
+	column wins
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a7a9ee7-aaae-4f22-83c9-c41e5e9b2f8e
+		summarizeBy: none
+		sourceColumn: wins
+
+		annotation SummarizationSetBy = User
+
+	partition driver_standings = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\Downloads\f1 dataset\driver_standings.xlsx"), null, true),
+				    driver_standings_Sheet = Source{[Item="driver_standings",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(driver_standings_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"driverStandingsId", Int64.Type}, {"raceId", Int64.Type}, {"driverId", Int64.Type}, {"points", Int64.Type}, {"position", Int64.Type}, {"positionText", Int64.Type}, {"wins", Int64.Type}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each ([driverId] = 1))
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
