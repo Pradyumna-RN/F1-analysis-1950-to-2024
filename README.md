@@ -2,9 +2,10 @@
 
 ![F1 Performance Dashboard](assets/dashboard.png)
 
-Power BI dashboard exploring 75 seasons of Formula 1 (1950-2024) across drivers, constructors, circuits, and race outcomes. Built on a 16-table model covering 1,125 races and 26,759 race entries.
+Power BI dashboard exploring 75 seasons of Formula 1 (1950-2024) across drivers, constructors, circuits, and race outcomes. Built on a 15-table data model covering 1,125 races and 26,759 race entries.
 
-**Live report (Power BI):** https://app.powerbi.com/links/htK6WPnxWH?ctid=7b887c76-d8d8-4448-9bf5-a51820345eb4&pbi_source=linkShare
+**Live report (Power BI):** https://app.powerbi.com/links/htK6WPnxWH?ctid=7b887c76-d8d8-4448-9bf5-a51820345eb4&pbi_source=linkShare  
+*(Requires Power BI sign-in; for public no-sign-in access, use Power BI Service "Publish to web".)*
 
 ## Questions this dashboard answers
 
@@ -89,4 +90,4 @@ This page focuses on starting position, circuit context, reliability by era, tea
 
 - **Source data:** Excel tables in `dataset/` (races, results, drivers, constructors, standings, lap times, pit stops, qualifying, circuits, seasons, and status).
 - **Tool:** Power BI Desktop (PBIP project format)
-- **Model:** 16 tables with relationships across race, driver, constructor, circuit, and status dimensions.
+- **Model:** 15 data tables with relationships across race, driver, constructor, circuit, and status dimensions.
