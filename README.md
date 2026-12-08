@@ -4,6 +4,8 @@
 
 Power BI dashboard exploring 75 seasons of Formula 1 (1950-2024) across drivers, constructors, circuits, and race outcomes. Built on a 16-table model covering 1,125 races and 26,759 race entries.
 
+**Live report (Power BI):** https://app.powerbi.com/links/htK6WPnxWH?ctid=7b887c76-d8d8-4448-9bf5-a51820345eb4&pbi_source=linkShare
+
 ## Questions this dashboard answers
 
 - Has car reliability improved over the decades?
@@ -77,9 +79,11 @@ This page focuses on starting position, circuit context, reliability by era, tea
 
 ## Open the report
 
-1. Install [Power BI Desktop](https://powerbi.microsoft.com/desktop/).
-2. Open `F1-Analysis-1950-2024.pbip` (Power BI Project).
-3. If Power BI asks for the data source path, point it to the `dataset/` folder in this repo and refresh.
+- **View online:** [Power BI published report](https://app.powerbi.com/links/htK6WPnxWH?ctid=7b887c76-d8d8-4448-9bf5-a51820345eb4&pbi_source=linkShare)
+- **Open locally:**
+  1. Install [Power BI Desktop](https://powerbi.microsoft.com/desktop/).
+  2. Open `F1-Analysis-1950-2024.pbip` (Power BI Project).
+  3. If Power BI asks for the data source path, point it to the `dataset/` folder in this repo and refresh.
 
 ## Data & tools
 
