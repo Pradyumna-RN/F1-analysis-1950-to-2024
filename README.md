@@ -54,28 +54,28 @@ This page focuses on starting position, circuit context, reliability by era, tea
 
 ```text
 .
-??? assets/
-?   ??? dashboard.png                  # Dashboard preview (Page 1)
-?   ??? dashboard-page2.png            # Dashboard preview (Page 2)
-??? dataset/                           # Source data (Excel)
-?   ??? circuits.xlsx
-?   ??? constructor_results.xlsx
-?   ??? constructor_standings.xlsx
-?   ??? constructors.xlsx
-?   ??? driver_standings.xlsx
-?   ??? drivers.xlsx
-?   ??? lap_times.xlsx
-?   ??? pit_stops.xlsx
-?   ??? qualifying.xlsx
-?   ??? races.xlsx
-?   ??? results.xlsx
-?   ??? seasons.xlsx
-?   ??? sprint_results.xlsx
-?   ??? status.xlsx
-??? F1-Analysis-1950-2024.pbip         # Power BI project
-??? F1-Analysis-1950-2024.Report/      # Report definition
-??? F1-Analysis-1950-2024.SemanticModel/ # Semantic model (TMDL)
-??? README.md
+|-- assets/
+|   |-- dashboard.png                      # Dashboard preview (Page 1)
+|   `-- dashboard-page2.png                # Dashboard preview (Page 2)
+|-- dataset/                               # Source data (Excel)
+|   |-- circuits.xlsx
+|   |-- constructor_results.xlsx
+|   |-- constructor_standings.xlsx
+|   |-- constructors.xlsx
+|   |-- driver_standings.xlsx
+|   |-- drivers.xlsx
+|   |-- lap_times.xlsx
+|   |-- pit_stops.xlsx
+|   |-- qualifying.xlsx
+|   |-- races.xlsx
+|   |-- results.xlsx
+|   |-- seasons.xlsx
+|   |-- sprint_results.xlsx
+|   `-- status.xlsx
+|-- F1-Analysis-1950-2024.pbip             # Power BI project
+|-- F1-Analysis-1950-2024.Report/          # Report definition
+|-- F1-Analysis-1950-2024.SemanticModel/   # Semantic model (TMDL)
+`-- README.md
 ```
 
 ## Open the report
