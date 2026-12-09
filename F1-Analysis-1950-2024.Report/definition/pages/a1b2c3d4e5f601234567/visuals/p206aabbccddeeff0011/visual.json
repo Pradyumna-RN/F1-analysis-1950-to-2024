@@ -4,7 +4,7 @@
   "position": {
     "x": 640,
     "y": 95,
-    "z": 5000,
+    "z": 6000,
     "height": 295,
     "width": 630,
     "tabOrder": 5000
@@ -260,7 +260,8 @@
               }
             }
           ]
-        }
+        },
+        "howCreated": "User"
       }
     ]
   }

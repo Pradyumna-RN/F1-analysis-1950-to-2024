@@ -1,8 +1,15 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "f7ede0c3ab0087bee58b",
-  "displayName": "Page 1",
+  "displayName": "F1 over the years",
   "displayOption": "FitToPage",
   "height": 720,
-  "width": 1280
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "19ed69579b0aad53b033",
+      "target": "189aba1bc0b8cbeb34dd",
+      "type": "NoFilter"
+    }
+  ]
 }

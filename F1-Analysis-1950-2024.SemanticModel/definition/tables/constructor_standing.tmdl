@@ -47,13 +47,12 @@ table constructor_standing
 		annotation SummarizationSetBy = User
 
 	column positionText
-		dataType: int64
-		formatString: 0
+		dataType: string
 		lineageTag: 6900ab1f-12e1-4201-83bc-e3f2f376d0db
 		summarizeBy: none
 		sourceColumn: positionText
 
-		annotation SummarizationSetBy = User
+		annotation SummarizationSetBy = Automatic
 
 	column wins
 		dataType: int64

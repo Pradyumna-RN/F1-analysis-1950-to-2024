@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p201aabbccddeeff0011",
   "position": {
-    "x": 289,
-    "y": 18,
-    "z": 0,
-    "height": 45.348965947963833,
-    "width": 245.34953371847098,
+    "x": 204.90906670217015,
+    "y": 14,
+    "z": 1000,
+    "height": 52.761017174810277,
+    "width": 309.2041006523765,
     "tabOrder": 0
   },
   "visual": {
@@ -22,7 +22,7 @@
                     "value": "What wins races?",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "20pt",
+                      "fontSize": "24pt",
                       "color": "#686fa3"
                     }
                   }

@@ -4,7 +4,7 @@
   "position": {
     "x": 10,
     "y": 400,
-    "z": 6000,
+    "z": 7000,
     "height": 310,
     "width": 410,
     "tabOrder": 6000
@@ -201,6 +201,19 @@
                       "Value": "'#686FA3'"
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
