@@ -149,6 +149,37 @@
             }
           }
         }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#686FA3'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -210,7 +241,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pit lane time, seasons with pit data only'"
+                  "Value": "'Different seasons/circuits - not comparable'"
                 }
               }
             },

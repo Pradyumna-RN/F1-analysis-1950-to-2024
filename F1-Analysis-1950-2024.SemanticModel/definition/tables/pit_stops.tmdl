@@ -2,7 +2,7 @@ table pit_stops
 	lineageTag: e9896c94-5b22-460a-a2ec-00b4082d1232
 
 	measure 'Median Pit Lane (s)' = MEDIAN(pit_stops[milliseconds]) / 1000
-		formatString: 0.0
+		formatString: 0.000
 		lineageTag: 582b4a32-7e15-42f3-887a-0636a363b3cf
 
 	column raceId

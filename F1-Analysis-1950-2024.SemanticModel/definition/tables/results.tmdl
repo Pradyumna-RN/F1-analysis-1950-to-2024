@@ -1,12 +1,12 @@
 table results
 	lineageTag: 1616d335-4d80-46c8-8910-6a0d3da4ac42
 
-	measure 'Completion %' = DIVIDE(SUM('results'[Is Finished]), COUNT('results'[resultId]), 0)
-		formatString: 0.00%;-0.00%;0.00%
+	measure 'Completion %' = DIVIDE(SUM('results'[Is Finished]), SUM(results[Started]), 0)
+		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 0dd37373-a353-4baa-976a-64039c266f16
 
-	measure 'Accident %' = DIVIDE(SUM('results'[Is Accident]), COUNT('results'[resultId]), 0)
-		formatString: 0.00%;-0.00%;0.00%
+	measure 'Accident %' = DIVIDE(SUM('results'[Is Accident]), SUM(results[Started]), 0)
+		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 6a7e28bd-9387-457c-8552-b8f2f6d4fe6c
 
 	measure 'Race Wins' = CALCULATE(COUNT('results'[resultId]), 'results'[positionOrder] = 1)
