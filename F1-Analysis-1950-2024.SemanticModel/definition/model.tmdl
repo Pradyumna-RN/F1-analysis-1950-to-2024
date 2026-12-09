@@ -8,14 +8,14 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["DataFolder","races","res","constructor_results","constructor_standings","constructors","driver_standings","constructor_standing","lap_times","pit_stops","qualifying","seasons","results","sprint_results","status","drivers - Copy","driver_images_powerbi"]
+annotation PBI_QueryOrder = ["DataFolder","races","circuits","constructor_results","constructor_standings","constructors","driver_standings","constructor_standing","lap_times","pit_stops","qualifying","seasons","results","sprint_results","status","drivers","driver_images_powerbi"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table races
 ref table DateTableTemplate_fbb43d3e-a3fe-48cd-9d64-6a9f0fe3debe
 ref table LocalDateTable_c97947ab-c090-435d-b0ac-904539f7659f
-ref table res
+ref table circuits
 ref table constructor_results
 ref table constructors
 ref table driver_standings
@@ -29,7 +29,7 @@ ref table seasons
 ref table results
 ref table sprint_results
 ref table status
-ref table 'drivers - Copy'
+ref table 'drivers'
 ref table LocalDateTable_82463f30-e92a-4809-93b1-96039a7a58da
 ref table driver_images_powerbi
 

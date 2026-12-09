@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "drivers - Copy"
+                      "Entity": "drivers"
                     }
                   },
                   "Property": "nationality"
                 }
               },
-              "queryRef": "drivers - Copy.nationality",
+              "queryRef": "drivers.nationality",
               "nativeQueryRef": "nationality",
               "active": true
             }
@@ -147,7 +147,7 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "drivers - Copy"
+                "Entity": "drivers"
               }
             },
             "Property": "nationality"
@@ -159,7 +159,7 @@
           "From": [
             {
               "Name": "d",
-              "Entity": "drivers - Copy",
+              "Entity": "drivers",
               "Type": 0
             }
           ],

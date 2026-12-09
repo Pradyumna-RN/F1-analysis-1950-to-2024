@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "drivers - Copy"
+                      "Entity": "drivers"
                     }
                   },
                   "Property": "Driver Banner"
                 }
               },
-              "queryRef": "drivers - Copy.Driver Banner",
+              "queryRef": "drivers.Driver Banner",
               "nativeQueryRef": "Driver Banner"
             }
           ]
@@ -66,7 +66,7 @@
             }
           },
           "selector": {
-            "metadata": "drivers - Copy.Driver Banner"
+            "metadata": "drivers.Driver Banner"
           }
         }
       ],
@@ -114,7 +114,7 @@
             }
           },
           "selector": {
-            "metadata": "drivers - Copy.Driver Banner"
+            "metadata": "drivers.Driver Banner"
           }
         }
       ],
@@ -130,7 +130,7 @@
             }
           },
           "selector": {
-            "metadata": "drivers - Copy.Driver Banner"
+            "metadata": "drivers.Driver Banner"
           }
         }
       ],
@@ -153,7 +153,7 @@
             }
           },
           "selector": {
-            "metadata": "drivers - Copy.Driver Banner"
+            "metadata": "drivers.Driver Banner"
           }
         }
       ],

@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "drivers - Copy"
+                      "Entity": "drivers"
                     }
                   },
                   "Property": "Driver Name"
                 }
               },
-              "queryRef": "drivers - Copy.driver name",
+              "queryRef": "drivers.driver name",
               "nativeQueryRef": "Driver Name"
             },
             {
@@ -34,13 +34,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "drivers - Copy"
+                      "Entity": "drivers"
                     }
                   },
                   "Property": "nationality"
                 }
               },
-              "queryRef": "drivers - Copy.nationality",
+              "queryRef": "drivers.nationality",
               "nativeQueryRef": "Nationality",
               "displayName": "Nationality"
             },
@@ -49,13 +49,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "res"
+                      "Entity": "results"
                     }
                   },
-                  "Property": "Total Points"
+                  "Property": "Race Points"
                 }
               },
-              "queryRef": "circuits.Total Points",
+              "queryRef": "results.Race Points",
               "nativeQueryRef": "Points",
               "displayName": "Points",
               "format": "0"
@@ -70,10 +70,10 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "res"
+                    "Entity": "results"
                   }
                 },
-                "Property": "Total Points"
+                "Property": "Race Points"
               }
             },
             "direction": "Descending"
@@ -234,7 +234,7 @@
             }
           },
           "selector": {
-            "metadata": "drivers - Copy.driver name"
+            "metadata": "drivers.driver name"
           }
         }
       ],
@@ -250,7 +250,7 @@
             }
           },
           "selector": {
-            "metadata": "drivers - Copy.driver name"
+            "metadata": "drivers.driver name"
           }
         },
         {
@@ -264,7 +264,7 @@
             }
           },
           "selector": {
-            "metadata": "drivers - Copy.nationality"
+            "metadata": "drivers.nationality"
           }
         },
         {
@@ -278,7 +278,7 @@
             }
           },
           "selector": {
-            "metadata": "circuits.Total Points"
+            "metadata": "results.Race Points"
           }
         }
       ]

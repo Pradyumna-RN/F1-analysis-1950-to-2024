@@ -20,7 +20,7 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "res"
+                      "Entity": "circuits"
                     }
                   },
                   "Property": "name"
@@ -82,7 +82,7 @@
                 "From": [
                   {
                     "Name": "r",
-                    "Entity": "res",
+                    "Entity": "circuits",
                     "Type": 0
                   }
                 ],
@@ -176,7 +176,7 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "res"
+                "Entity": "circuits"
               }
             },
             "Property": "name"
@@ -188,7 +188,7 @@
           "From": [
             {
               "Name": "r",
-              "Entity": "res",
+              "Entity": "circuits",
               "Type": 0
             }
           ],

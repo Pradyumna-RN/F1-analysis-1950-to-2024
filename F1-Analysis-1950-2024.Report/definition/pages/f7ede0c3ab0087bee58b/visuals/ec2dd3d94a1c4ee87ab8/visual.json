@@ -39,14 +39,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "res"
+                      "Entity": "results"
                     }
                   },
-                  "Property": "Total Points"
+                  "Property": "Race Points"
                 }
               },
-              "queryRef": "circuits.Total Points",
-              "nativeQueryRef": "Total Points"
+              "queryRef": "results.Race Points",
+              "nativeQueryRef": "Race Points"
             }
           ]
         }
@@ -58,10 +58,10 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "res"
+                    "Entity": "results"
                   }
                 },
-                "Property": "Total Points"
+                "Property": "Race Points"
               }
             },
             "direction": "Descending"
@@ -215,7 +215,7 @@
             }
           },
           "selector": {
-            "metadata": "circuits.Total Points"
+            "metadata": "results.Race Points"
           }
         }
       ]

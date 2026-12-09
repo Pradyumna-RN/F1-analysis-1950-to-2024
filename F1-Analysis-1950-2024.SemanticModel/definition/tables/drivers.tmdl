@@ -1,21 +1,21 @@
-table 'drivers - Copy'
+table 'drivers'
 	lineageTag: 8eca110b-1a1a-446c-8165-9b7423ad71c3
 
 	measure 'Driver Banner' =
 			
 			LOOKUPVALUE (
-			    'drivers - Copy'[Driver Name],
-			    'drivers - Copy'[driverId],
+			    drivers[Driver Name],
+			    drivers[driverId],
 			    COALESCE (
-			        SELECTEDVALUE ( 'drivers - Copy'[driverId] ),
+			        SELECTEDVALUE ( drivers[driverId] ),
 			        MAXX (
 			            TOPN (
 			                1,
-			                ALLSELECTED ( 'drivers - Copy'[driverId] ),
+			                ALLSELECTED ( drivers[driverId] ),
 			                CALCULATE ( SUM ( results[points] ) ),
 			                DESC
 			            ),
-			            'drivers - Copy'[driverId]
+			            drivers[driverId]
 			        )
 			    )
 			)
@@ -102,13 +102,13 @@ table 'drivers - Copy'
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Driver Name' = CONCATENATE('drivers - Copy'[forename], " " & 'drivers - Copy'[surname])
+	column 'Driver Name' = CONCATENATE(drivers[forename], " " & drivers[surname])
 		lineageTag: 6b727d35-fe50-432c-afaa-25193fac208d
 		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
 
-	partition 'drivers - Copy' = m
+	partition drivers = m
 		mode: import
 		source =
 				let

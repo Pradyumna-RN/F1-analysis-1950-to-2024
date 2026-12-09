@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "res"
+                      "Entity": "circuits"
                     }
                   },
                   "Property": "name"
                 }
               },
-              "queryRef": "res.name",
+              "queryRef": "circuits.name",
               "nativeQueryRef": "Circuit",
               "active": true
             }

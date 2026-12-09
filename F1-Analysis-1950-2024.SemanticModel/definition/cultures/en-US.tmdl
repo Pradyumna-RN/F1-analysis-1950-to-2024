@@ -1700,25 +1700,25 @@ cultureInfo en-US
 			        }
 			      ]
 			    },
-			    "res": {
+			    "circuits": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "res"
+			          "ConceptualEntity": "circuits"
 			        }
 			      },
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "res": {
+			          "circuits": {
 			            "State": "Generated"
 			          }
 			        }
 			      ]
 			    },
-			    "res.circuit_id": {
+			    "circuits.circuit_id": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "res",
+			          "ConceptualEntity": "circuits",
 			          "ConceptualProperty": "circuitId"
 			        }
 			      },
@@ -1844,10 +1844,10 @@ cultureInfo en-US
 			        }
 			      ]
 			    },
-			    "res.circuit_ref": {
+			    "circuits.circuit_ref": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "res",
+			          "ConceptualEntity": "circuits",
 			          "ConceptualProperty": "circuitRef"
 			        }
 			      },
@@ -1979,10 +1979,10 @@ cultureInfo en-US
 			        }
 			      ]
 			    },
-			    "res.name": {
+			    "circuits.name": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "res",
+			          "ConceptualEntity": "circuits",
 			          "ConceptualProperty": "name"
 			        }
 			      },
@@ -2026,10 +2026,10 @@ cultureInfo en-US
 			      ],
 			      "NameType": "Name"
 			    },
-			    "res.location": {
+			    "circuits.location": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "res",
+			          "ConceptualEntity": "circuits",
 			          "ConceptualProperty": "location"
 			        }
 			      },
@@ -2132,10 +2132,10 @@ cultureInfo en-US
 			        }
 			      ]
 			    },
-			    "res.country": {
+			    "circuits.country": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "res",
+			          "ConceptualEntity": "circuits",
 			          "ConceptualProperty": "country"
 			        }
 			      },
@@ -2158,10 +2158,10 @@ cultureInfo en-US
 			        }
 			      ]
 			    },
-			    "res.lat": {
+			    "circuits.lat": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "res",
+			          "ConceptualEntity": "circuits",
 			          "ConceptualProperty": "lat"
 			        }
 			      },
@@ -2174,10 +2174,10 @@ cultureInfo en-US
 			        }
 			      ]
 			    },
-			    "res.lng": {
+			    "circuits.lng": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "res",
+			          "ConceptualEntity": "circuits",
 			          "ConceptualProperty": "lng"
 			        }
 			      },
@@ -2190,10 +2190,10 @@ cultureInfo en-US
 			        }
 			      ]
 			    },
-			    "res.alt": {
+			    "circuits.alt": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "res",
+			          "ConceptualEntity": "circuits",
 			          "ConceptualProperty": "alt"
 			        }
 			      },
@@ -2206,10 +2206,10 @@ cultureInfo en-US
 			        }
 			      ]
 			    },
-			    "res.url": {
+			    "circuits.url": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "res",
+			          "ConceptualEntity": "circuits",
 			          "ConceptualProperty": "url"
 			        }
 			      },
@@ -11390,128 +11390,6 @@ cultureInfo en-US
 			      ],
 			      "NameType": "Name"
 			    },
-			    "res.total_points": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "res",
-			          "ConceptualProperty": "Total Points"
-			        }
-			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "total points": {
-			            "State": "Generated"
-			          }
-			        },
-			        {
-			          "points": {
-			            "State": "Generated",
-			            "Weight": 0.97
-			          }
-			        },
-			        {
-			          "aggregate point": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.582
-			          }
-			        },
-			        {
-			          "overall point": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.582
-			          }
-			        },
-			        {
-			          "total opinion": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.5
-			          }
-			        },
-			        {
-			          "total fact": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.5
-			          }
-			        },
-			        {
-			          "total idea": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.5
-			          }
-			        },
-			        {
-			          "total argument": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.5
-			          }
-			        },
-			        {
-			          "total topic": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.5
-			          }
-			        },
-			        {
-			          "opinion": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.491
-			          }
-			        },
-			        {
-			          "fact": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.491
-			          }
-			        },
-			        {
-			          "idea": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.491
-			          }
-			        }
-			      ]
-			    },
 			    "result.is_finished": {
 			      "Definition": {
 			        "Binding": {
@@ -12005,7 +11883,7 @@ cultureInfo en-US
 			    "drivers__copy.nationality": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "drivers - Copy",
+			          "ConceptualEntity": "drivers",
 			          "ConceptualProperty": "nationality"
 			        }
 			      },
@@ -12041,13 +11919,13 @@ cultureInfo en-US
 			    "drivers__copy": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "drivers - Copy"
+			          "ConceptualEntity": "drivers"
 			        }
 			      },
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "drivers - copy": {
+			          "drivers": {
 			            "State": "Generated"
 			          }
 			        },
@@ -12182,7 +12060,7 @@ cultureInfo en-US
 			    "drivers__copy.driver_id": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "drivers - Copy",
+			          "ConceptualEntity": "drivers",
 			          "ConceptualProperty": "driverId"
 			        }
 			      },
@@ -12311,7 +12189,7 @@ cultureInfo en-US
 			    "drivers__copy.driver_ref": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "drivers - Copy",
+			          "ConceptualEntity": "drivers",
 			          "ConceptualProperty": "driverRef"
 			        }
 			      },
@@ -12446,7 +12324,7 @@ cultureInfo en-US
 			    "drivers__copy.number": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "drivers - Copy",
+			          "ConceptualEntity": "drivers",
 			          "ConceptualProperty": "number"
 			        }
 			      },
@@ -12462,7 +12340,7 @@ cultureInfo en-US
 			    "drivers__copy.code": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "drivers - Copy",
+			          "ConceptualEntity": "drivers",
 			          "ConceptualProperty": "code"
 			        }
 			      },
@@ -12488,7 +12366,7 @@ cultureInfo en-US
 			    "drivers__copy.forename": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "drivers - Copy",
+			          "ConceptualEntity": "drivers",
 			          "ConceptualProperty": "forename"
 			        }
 			      },
@@ -12524,7 +12402,7 @@ cultureInfo en-US
 			    "drivers__copy.surname": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "drivers - Copy",
+			          "ConceptualEntity": "drivers",
 			          "ConceptualProperty": "surname"
 			        }
 			      },
@@ -12541,7 +12419,7 @@ cultureInfo en-US
 			    "drivers__copy.dob": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "drivers - Copy",
+			          "ConceptualEntity": "drivers",
 			          "ConceptualProperty": "dob"
 			        }
 			      },
@@ -12564,7 +12442,7 @@ cultureInfo en-US
 			    "drivers__copy.dob.date_hierarchy": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "drivers - Copy",
+			          "ConceptualEntity": "drivers",
 			          "VariationSource": "dob",
 			          "VariationSet": "Variation",
 			          "Hierarchy": "Date Hierarchy"
@@ -12589,7 +12467,7 @@ cultureInfo en-US
 			    "drivers__copy.dob.year": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "drivers - Copy",
+			          "ConceptualEntity": "drivers",
 			          "VariationSource": "dob",
 			          "VariationSet": "Variation",
 			          "Hierarchy": "Date Hierarchy",
@@ -12634,7 +12512,7 @@ cultureInfo en-US
 			    "drivers__copy.dob.quarter": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "drivers - Copy",
+			          "ConceptualEntity": "drivers",
 			          "VariationSource": "dob",
 			          "VariationSet": "Variation",
 			          "Hierarchy": "Date Hierarchy",
@@ -12679,7 +12557,7 @@ cultureInfo en-US
 			    "drivers__copy.dob.month": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "drivers - Copy",
+			          "ConceptualEntity": "drivers",
 			          "VariationSource": "dob",
 			          "VariationSet": "Variation",
 			          "Hierarchy": "Date Hierarchy",
@@ -12724,7 +12602,7 @@ cultureInfo en-US
 			    "drivers__copy.dob.day": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "drivers - Copy",
+			          "ConceptualEntity": "drivers",
 			          "VariationSource": "dob",
 			          "VariationSet": "Variation",
 			          "Hierarchy": "Date Hierarchy",
@@ -12749,7 +12627,7 @@ cultureInfo en-US
 			    "drivers__copy.url": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "drivers - Copy",
+			          "ConceptualEntity": "drivers",
 			          "ConceptualProperty": "url"
 			        }
 			      },
@@ -12795,7 +12673,7 @@ cultureInfo en-US
 			    "drivers__copy.driver_name": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "drivers - Copy",
+			          "ConceptualEntity": "drivers",
 			          "ConceptualProperty": "Driver Name"
 			        }
 			      },
@@ -12917,7 +12795,7 @@ cultureInfo en-US
 			    "drivers__copy.driver_banner": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "drivers - Copy",
+			          "ConceptualEntity": "drivers",
 			          "ConceptualProperty": "Driver Banner"
 			        }
 			      },
@@ -15302,9 +15180,9 @@ cultureInfo en-US
 			            "Entity": "race"
 			          }
 			        },
-			        "res": {
+			        "circuits": {
 			          "Target": {
-			            "Entity": "res"
+			            "Entity": "circuits"
 			          }
 			        }
 			      },
@@ -15315,7 +15193,7 @@ cultureInfo en-US
 			              "Role": "race"
 			            },
 			            "Object": {
-			              "Role": "res"
+			              "Role": "circuits"
 			            }
 			          },
 			          "State": "Generated",
@@ -15325,7 +15203,7 @@ cultureInfo en-US
 			        {
 			          "Attribute": {
 			            "Subject": {
-			              "Role": "res"
+			              "Role": "circuits"
 			            },
 			            "Object": {
 			              "Role": "race"
@@ -15808,7 +15686,7 @@ cultureInfo en-US
 			    },
 			    "drivers__copy_has_driver_images_powerbi_driver_photo": {
 			      "Binding": {
-			        "ConceptualEntity": "drivers - Copy"
+			        "ConceptualEntity": "drivers"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -16085,7 +15963,7 @@ cultureInfo en-US
 			    },
 			    "drivers__copy_has_driver_banner": {
 			      "Binding": {
-			        "ConceptualEntity": "drivers - Copy"
+			        "ConceptualEntity": "drivers"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -16118,7 +15996,7 @@ cultureInfo en-US
 			    },
 			    "drivers__copy_has_driver_name": {
 			      "Binding": {
-			        "ConceptualEntity": "drivers - Copy"
+			        "ConceptualEntity": "drivers"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -16184,7 +16062,7 @@ cultureInfo en-US
 			    },
 			    "drivers__copy_has_url": {
 			      "Binding": {
-			        "ConceptualEntity": "drivers - Copy"
+			        "ConceptualEntity": "drivers"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -16217,7 +16095,7 @@ cultureInfo en-US
 			    },
 			    "drivers__copy_has_dob": {
 			      "Binding": {
-			        "ConceptualEntity": "drivers - Copy"
+			        "ConceptualEntity": "drivers"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -16250,7 +16128,7 @@ cultureInfo en-US
 			    },
 			    "drivers__copy_has_surname": {
 			      "Binding": {
-			        "ConceptualEntity": "drivers - Copy"
+			        "ConceptualEntity": "drivers"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -16296,7 +16174,7 @@ cultureInfo en-US
 			    },
 			    "drivers__copy_has_forename": {
 			      "Binding": {
-			        "ConceptualEntity": "drivers - Copy"
+			        "ConceptualEntity": "drivers"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -16329,7 +16207,7 @@ cultureInfo en-US
 			    },
 			    "drivers__copy_has_code": {
 			      "Binding": {
-			        "ConceptualEntity": "drivers - Copy"
+			        "ConceptualEntity": "drivers"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -16362,7 +16240,7 @@ cultureInfo en-US
 			    },
 			    "drivers__copy_has_number": {
 			      "Binding": {
-			        "ConceptualEntity": "drivers - Copy"
+			        "ConceptualEntity": "drivers"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -16395,7 +16273,7 @@ cultureInfo en-US
 			    },
 			    "drivers__copy_has_driver_ref": {
 			      "Binding": {
-			        "ConceptualEntity": "drivers - Copy"
+			        "ConceptualEntity": "drivers"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -16461,7 +16339,7 @@ cultureInfo en-US
 			    },
 			    "drivers__copy_has_driver_id": {
 			      "Binding": {
-			        "ConceptualEntity": "drivers - Copy"
+			        "ConceptualEntity": "drivers"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -16494,7 +16372,7 @@ cultureInfo en-US
 			    },
 			    "drivers__copy_has_nationality": {
 			      "Binding": {
-			        "ConceptualEntity": "drivers - Copy"
+			        "ConceptualEntity": "drivers"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -16773,72 +16651,6 @@ cultureInfo en-US
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "is_finished_indicates_how_finished_results_are"
-			        }
-			      ]
-			    },
-			    "sprint_result_has_res_total_points": {
-			      "Binding": {
-			        "ConceptualEntity": "sprint_results"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "sprint_result": {
-			          "Target": {
-			            "Entity": "sprint_result"
-			          }
-			        },
-			        "res.total_points": {
-			          "Target": {
-			            "Entity": "res.total_points"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "sprint_result"
-			            },
-			            "Object": {
-			              "Role": "res.total_points"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "sprint_results_have_total_points"
-			        }
-			      ]
-			    },
-			    "result_has_res_total_points": {
-			      "Binding": {
-			        "ConceptualEntity": "results"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "result": {
-			          "Target": {
-			            "Entity": "result"
-			          }
-			        },
-			        "res.total_points": {
-			          "Target": {
-			            "Entity": "res.total_points"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "result"
-			            },
-			            "Object": {
-			              "Role": "res.total_points"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "results_have_total_points"
 			        }
 			      ]
 			    },
@@ -19027,18 +18839,18 @@ cultureInfo en-US
 			    },
 			    "res_has_url": {
 			      "Binding": {
-			        "ConceptualEntity": "res"
+			        "ConceptualEntity": "circuits"
 			      },
 			      "State": "Generated",
 			      "Roles": {
-			        "res": {
+			        "circuits": {
 			          "Target": {
-			            "Entity": "res"
+			            "Entity": "circuits"
 			          }
 			        },
-			        "res.url": {
+			        "circuits.url": {
 			          "Target": {
-			            "Entity": "res.url"
+			            "Entity": "circuits.url"
 			          }
 			        }
 			      },
@@ -19046,10 +18858,10 @@ cultureInfo en-US
 			        {
 			          "Attribute": {
 			            "Subject": {
-			              "Role": "res"
+			              "Role": "circuits"
 			            },
 			            "Object": {
-			              "Role": "res.url"
+			              "Role": "circuits.url"
 			            }
 			          },
 			          "State": "Generated",
@@ -19060,18 +18872,18 @@ cultureInfo en-US
 			    },
 			    "res_has_alt": {
 			      "Binding": {
-			        "ConceptualEntity": "res"
+			        "ConceptualEntity": "circuits"
 			      },
 			      "State": "Generated",
 			      "Roles": {
-			        "res": {
+			        "circuits": {
 			          "Target": {
-			            "Entity": "res"
+			            "Entity": "circuits"
 			          }
 			        },
-			        "res.alt": {
+			        "circuits.alt": {
 			          "Target": {
-			            "Entity": "res.alt"
+			            "Entity": "circuits.alt"
 			          }
 			        }
 			      },
@@ -19079,10 +18891,10 @@ cultureInfo en-US
 			        {
 			          "Attribute": {
 			            "Subject": {
-			              "Role": "res"
+			              "Role": "circuits"
 			            },
 			            "Object": {
-			              "Role": "res.alt"
+			              "Role": "circuits.alt"
 			            }
 			          },
 			          "State": "Generated",
@@ -19093,18 +18905,18 @@ cultureInfo en-US
 			    },
 			    "res_has_lng": {
 			      "Binding": {
-			        "ConceptualEntity": "res"
+			        "ConceptualEntity": "circuits"
 			      },
 			      "State": "Generated",
 			      "Roles": {
-			        "res": {
+			        "circuits": {
 			          "Target": {
-			            "Entity": "res"
+			            "Entity": "circuits"
 			          }
 			        },
-			        "res.lng": {
+			        "circuits.lng": {
 			          "Target": {
-			            "Entity": "res.lng"
+			            "Entity": "circuits.lng"
 			          }
 			        }
 			      },
@@ -19112,10 +18924,10 @@ cultureInfo en-US
 			        {
 			          "Attribute": {
 			            "Subject": {
-			              "Role": "res"
+			              "Role": "circuits"
 			            },
 			            "Object": {
-			              "Role": "res.lng"
+			              "Role": "circuits.lng"
 			            }
 			          },
 			          "State": "Generated",
@@ -19126,18 +18938,18 @@ cultureInfo en-US
 			    },
 			    "res_has_lat": {
 			      "Binding": {
-			        "ConceptualEntity": "res"
+			        "ConceptualEntity": "circuits"
 			      },
 			      "State": "Generated",
 			      "Roles": {
-			        "res": {
+			        "circuits": {
 			          "Target": {
-			            "Entity": "res"
+			            "Entity": "circuits"
 			          }
 			        },
-			        "res.lat": {
+			        "circuits.lat": {
 			          "Target": {
-			            "Entity": "res.lat"
+			            "Entity": "circuits.lat"
 			          }
 			        }
 			      },
@@ -19145,10 +18957,10 @@ cultureInfo en-US
 			        {
 			          "Attribute": {
 			            "Subject": {
-			              "Role": "res"
+			              "Role": "circuits"
 			            },
 			            "Object": {
-			              "Role": "res.lat"
+			              "Role": "circuits.lat"
 			            }
 			          },
 			          "State": "Generated",
@@ -19159,18 +18971,18 @@ cultureInfo en-US
 			    },
 			    "res_has_country": {
 			      "Binding": {
-			        "ConceptualEntity": "res"
+			        "ConceptualEntity": "circuits"
 			      },
 			      "State": "Generated",
 			      "Roles": {
-			        "res": {
+			        "circuits": {
 			          "Target": {
-			            "Entity": "res"
+			            "Entity": "circuits"
 			          }
 			        },
-			        "res.country": {
+			        "circuits.country": {
 			          "Target": {
-			            "Entity": "res.country"
+			            "Entity": "circuits.country"
 			          }
 			        }
 			      },
@@ -19178,10 +18990,10 @@ cultureInfo en-US
 			        {
 			          "Attribute": {
 			            "Subject": {
-			              "Role": "res"
+			              "Role": "circuits"
 			            },
 			            "Object": {
-			              "Role": "res.country"
+			              "Role": "circuits.country"
 			            }
 			          },
 			          "State": "Generated",
@@ -19192,18 +19004,18 @@ cultureInfo en-US
 			    },
 			    "res_has_location": {
 			      "Binding": {
-			        "ConceptualEntity": "res"
+			        "ConceptualEntity": "circuits"
 			      },
 			      "State": "Generated",
 			      "Roles": {
-			        "res": {
+			        "circuits": {
 			          "Target": {
-			            "Entity": "res"
+			            "Entity": "circuits"
 			          }
 			        },
-			        "res.location": {
+			        "circuits.location": {
 			          "Target": {
-			            "Entity": "res.location"
+			            "Entity": "circuits.location"
 			          }
 			        }
 			      },
@@ -19211,10 +19023,10 @@ cultureInfo en-US
 			        {
 			          "Attribute": {
 			            "Subject": {
-			              "Role": "res"
+			              "Role": "circuits"
 			            },
 			            "Object": {
-			              "Role": "res.location"
+			              "Role": "circuits.location"
 			            }
 			          },
 			          "State": "Generated",
@@ -19225,18 +19037,18 @@ cultureInfo en-US
 			    },
 			    "res_has_name": {
 			      "Binding": {
-			        "ConceptualEntity": "res"
+			        "ConceptualEntity": "circuits"
 			      },
 			      "State": "Generated",
 			      "Roles": {
-			        "res": {
+			        "circuits": {
 			          "Target": {
-			            "Entity": "res"
+			            "Entity": "circuits"
 			          }
 			        },
-			        "res.name": {
+			        "circuits.name": {
 			          "Target": {
-			            "Entity": "res.name"
+			            "Entity": "circuits.name"
 			          }
 			        }
 			      },
@@ -19244,10 +19056,10 @@ cultureInfo en-US
 			        {
 			          "Attribute": {
 			            "Subject": {
-			              "Role": "res"
+			              "Role": "circuits"
 			            },
 			            "Object": {
-			              "Role": "res.name"
+			              "Role": "circuits.name"
 			            }
 			          },
 			          "State": "Generated",
@@ -19257,10 +19069,10 @@ cultureInfo en-US
 			        {
 			          "Name": {
 			            "Subject": {
-			              "Role": "res"
+			              "Role": "circuits"
 			            },
 			            "Name": {
-			              "Role": "res.name"
+			              "Role": "circuits.name"
 			            }
 			          },
 			          "State": "Generated",
@@ -19271,18 +19083,18 @@ cultureInfo en-US
 			    },
 			    "res_has_circuit_ref": {
 			      "Binding": {
-			        "ConceptualEntity": "res"
+			        "ConceptualEntity": "circuits"
 			      },
 			      "State": "Generated",
 			      "Roles": {
-			        "res": {
+			        "circuits": {
 			          "Target": {
-			            "Entity": "res"
+			            "Entity": "circuits"
 			          }
 			        },
-			        "res.circuit_ref": {
+			        "circuits.circuit_ref": {
 			          "Target": {
-			            "Entity": "res.circuit_ref"
+			            "Entity": "circuits.circuit_ref"
 			          }
 			        }
 			      },
@@ -19290,10 +19102,10 @@ cultureInfo en-US
 			        {
 			          "Attribute": {
 			            "Subject": {
-			              "Role": "res"
+			              "Role": "circuits"
 			            },
 			            "Object": {
-			              "Role": "res.circuit_ref"
+			              "Role": "circuits.circuit_ref"
 			            }
 			          },
 			          "State": "Generated",
@@ -19304,18 +19116,18 @@ cultureInfo en-US
 			    },
 			    "res_has_circuit_id": {
 			      "Binding": {
-			        "ConceptualEntity": "res"
+			        "ConceptualEntity": "circuits"
 			      },
 			      "State": "Generated",
 			      "Roles": {
-			        "res": {
+			        "circuits": {
 			          "Target": {
-			            "Entity": "res"
+			            "Entity": "circuits"
 			          }
 			        },
-			        "res.circuit_id": {
+			        "circuits.circuit_id": {
 			          "Target": {
-			            "Entity": "res.circuit_id"
+			            "Entity": "circuits.circuit_id"
 			          }
 			        }
 			      },
@@ -19323,10 +19135,10 @@ cultureInfo en-US
 			        {
 			          "Attribute": {
 			            "Subject": {
-			              "Role": "res"
+			              "Role": "circuits"
 			            },
 			            "Object": {
-			              "Role": "res.circuit_id"
+			              "Role": "circuits.circuit_id"
 			            }
 			          },
 			          "State": "Generated",
@@ -19878,31 +19690,31 @@ cultureInfo en-US
 			    },
 			    "res_in_country": {
 			      "Binding": {
-			        "ConceptualEntity": "res"
+			        "ConceptualEntity": "circuits"
 			      },
 			      "State": "Generated",
 			      "Roles": {
-			        "res": {
+			        "circuits": {
 			          "Target": {
-			            "Entity": "res"
+			            "Entity": "circuits"
 			          }
 			        },
-			        "res.country": {
+			        "circuits.country": {
 			          "Target": {
-			            "Entity": "res.country"
+			            "Entity": "circuits.country"
 			          }
 			        }
 			      },
 			      "SemanticSlots": {
 			        "Where": {
-			          "Role": "res.country"
+			          "Role": "circuits.country"
 			        }
 			      },
 			      "Phrasings": [
 			        {
 			          "Preposition": {
 			            "Subject": {
-			              "Role": "res"
+			              "Role": "circuits"
 			            },
 			            "Prepositions": [
 			              {
@@ -19912,7 +19724,7 @@ cultureInfo en-US
 			              }
 			            ],
 			            "Object": {
-			              "Role": "res.country"
+			              "Role": "circuits.country"
 			            }
 			          },
 			          "State": "Generated",
@@ -19923,31 +19735,31 @@ cultureInfo en-US
 			    },
 			    "res_in_location": {
 			      "Binding": {
-			        "ConceptualEntity": "res"
+			        "ConceptualEntity": "circuits"
 			      },
 			      "State": "Generated",
 			      "Roles": {
-			        "res": {
+			        "circuits": {
 			          "Target": {
-			            "Entity": "res"
+			            "Entity": "circuits"
 			          }
 			        },
-			        "res.location": {
+			        "circuits.location": {
 			          "Target": {
-			            "Entity": "res.location"
+			            "Entity": "circuits.location"
 			          }
 			        }
 			      },
 			      "SemanticSlots": {
 			        "Where": {
-			          "Role": "res.location"
+			          "Role": "circuits.location"
 			        }
 			      },
 			      "Phrasings": [
 			        {
 			          "Preposition": {
 			            "Subject": {
-			              "Role": "res"
+			              "Role": "circuits"
 			            },
 			            "Prepositions": [
 			              {
@@ -19957,7 +19769,7 @@ cultureInfo en-US
 			              }
 			            ],
 			            "Object": {
-			              "Role": "res.location"
+			              "Role": "circuits.location"
 			            }
 			          },
 			          "State": "Generated",
@@ -19968,7 +19780,7 @@ cultureInfo en-US
 			    },
 			    "drivers__copy_is_born_on_dob": {
 			      "Binding": {
-			        "ConceptualEntity": "drivers - Copy"
+			        "ConceptualEntity": "drivers"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -20424,7 +20236,7 @@ cultureInfo en-US
 			    },
 			    "drivers__copy_has_driver_images_powerbi": {
 			      "Binding": {
-			        "ConceptualEntity": "drivers - Copy"
+			        "ConceptualEntity": "drivers"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -20985,7 +20797,7 @@ cultureInfo en-US
 			    },
 			    "drivers__copy_dob_has_date_hierarchy": {
 			      "Binding": {
-			        "ConceptualEntity": "drivers - Copy"
+			        "ConceptualEntity": "drivers"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -21018,7 +20830,7 @@ cultureInfo en-US
 			    },
 			    "drivers__copy_dob_date_hierarchy_has_drivers__copy_dob_year": {
 			      "Binding": {
-			        "ConceptualEntity": "drivers - Copy"
+			        "ConceptualEntity": "drivers"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -21051,7 +20863,7 @@ cultureInfo en-US
 			    },
 			    "drivers__copy_dob_date_hierarchy_has_drivers__copy_dob_quarter": {
 			      "Binding": {
-			        "ConceptualEntity": "drivers - Copy"
+			        "ConceptualEntity": "drivers"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -21084,7 +20896,7 @@ cultureInfo en-US
 			    },
 			    "drivers__copy_dob_date_hierarchy_has_drivers__copy_dob_month": {
 			      "Binding": {
-			        "ConceptualEntity": "drivers - Copy"
+			        "ConceptualEntity": "drivers"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -21117,7 +20929,7 @@ cultureInfo en-US
 			    },
 			    "drivers__copy_dob_date_hierarchy_has_drivers__copy_dob_day": {
 			      "Binding": {
-			        "ConceptualEntity": "drivers - Copy"
+			        "ConceptualEntity": "drivers"
 			      },
 			      "State": "Generated",
 			      "Roles": {

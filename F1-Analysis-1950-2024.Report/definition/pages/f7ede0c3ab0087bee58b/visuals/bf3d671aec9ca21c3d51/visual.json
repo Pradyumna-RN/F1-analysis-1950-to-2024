@@ -22,7 +22,7 @@
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "drivers - Copy"
+                          "Entity": "drivers"
                         }
                       },
                       "Property": "driverId"
@@ -31,7 +31,7 @@
                   "Function": 5
                 }
               },
-              "queryRef": "CountNonNull(drivers - Copy.driverId)",
+              "queryRef": "CountNonNull(drivers.driverId)",
               "nativeQueryRef": "Total Drivers",
               "displayName": "Total Drivers"
             }
@@ -47,7 +47,7 @@
                   "Column": {
                     "Expression": {
                       "SourceRef": {
-                        "Entity": "drivers - Copy"
+                        "Entity": "drivers"
                       }
                     },
                     "Property": "driverId"

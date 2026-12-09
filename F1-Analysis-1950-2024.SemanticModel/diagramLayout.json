@@ -168,7 +168,7 @@
             "x": 3706.4052539424338,
             "y": 182.72010837044144
           },
-          "nodeIndex": "drivers - Copy",
+          "nodeIndex": "drivers",
           "nodeLineageTag": "8eca110b-1a1a-446c-8165-9b7423ad71c3",
           "size": {
             "height": 296,
@@ -181,7 +181,7 @@
             "x": 2022.809257850417,
             "y": 177.08277578148579
           },
-          "nodeIndex": "res",
+          "nodeIndex": "circuits",
           "size": {
             "height": 296,
             "width": 234

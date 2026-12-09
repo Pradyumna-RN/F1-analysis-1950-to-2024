@@ -1,12 +1,5 @@
-table res
+table circuits
 	lineageTag: e9981f3f-8600-40ff-b2f1-0864b104399a
-
-	measure 'Total Points' =
-			
-			CALCULATE( SUM(sprint_results[points]) ) +
-			CALCULATE( SUM(results[points]) )
-		formatString: 0
-		lineageTag: 9d03edd5-d900-408a-91ad-1b3c45de16ad
 
 	column circuitId
 		dataType: int64
@@ -86,7 +79,7 @@ table res
 
 		annotation SummarizationSetBy = Automatic
 
-	partition res = m
+	partition circuits = m
 		mode: import
 		source =
 				let

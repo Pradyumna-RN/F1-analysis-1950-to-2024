@@ -110,7 +110,7 @@ table LocalDateTable_82463f30-e92a-4809-93b1-96039a7a58da
 
 	partition LocalDateTable_82463f30-e92a-4809-93b1-96039a7a58da = calculated
 		mode: import
-		source = Calendar(Date(Year(MIN('drivers - Copy'[dob])), 1, 1), Date(Year(MAX('drivers - Copy'[dob])), 12, 31))
+		source = Calendar(Date(Year(MIN(drivers[dob])), 1, 1), Date(Year(MAX(drivers[dob])), 12, 31))
 
 	annotation __PBI_LocalDateTable = true
 

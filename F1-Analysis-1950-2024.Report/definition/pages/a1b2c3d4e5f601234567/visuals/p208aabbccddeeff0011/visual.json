@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "drivers - Copy"
+                      "Entity": "drivers"
                     }
                   },
                   "Property": "Driver Name"
                 }
               },
-              "queryRef": "drivers - Copy.Driver Name",
+              "queryRef": "drivers.Driver Name",
               "nativeQueryRef": "Driver"
             },
             {
@@ -105,7 +105,7 @@
             }
           },
           "selector": {
-            "metadata": "drivers - Copy.Driver Name"
+            "metadata": "drivers.Driver Name"
           }
         }
       ],

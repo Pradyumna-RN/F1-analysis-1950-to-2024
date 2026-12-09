@@ -5,7 +5,7 @@ relationship 82293afb-91d2-4549-a6e6-6586d1c0faec
 
 relationship AutoDetected_ed2986f6-2e8d-4266-88e3-08cd1f7539bd
 	fromColumn: races.circuitId
-	toColumn: res.circuitId
+	toColumn: circuits.circuitId
 
 relationship AutoDetected_c68f7fcb-3bbd-424f-b478-8dd76d6ae250
 	fromColumn: constructor_results.raceId
@@ -90,36 +90,36 @@ relationship AutoDetected_ada0ebc0-4da5-49fe-9281-dc268ab2bdb5
 
 relationship 863d4315-185b-45da-ae1e-f59bb2ed9d60
 	joinOnDateBehavior: datePartOnly
-	fromColumn: 'drivers - Copy'.dob
+	fromColumn: drivers.dob
 	toColumn: LocalDateTable_82463f30-e92a-4809-93b1-96039a7a58da.Date
 
 relationship AutoDetected_65494448-47c6-4ec6-abd5-39b585265875
 	fromColumn: driver_standings.driverId
-	toColumn: 'drivers - Copy'.driverId
+	toColumn: drivers.driverId
 
 relationship AutoDetected_4e115c60-c3f2-46ac-89df-3e800eded27b
 	fromColumn: lap_times.driverId
-	toColumn: 'drivers - Copy'.driverId
+	toColumn: drivers.driverId
 
 relationship AutoDetected_0c021261-f4e3-4aa6-8f12-c2af0dd199d9
 	fromColumn: pit_stops.driverId
-	toColumn: 'drivers - Copy'.driverId
+	toColumn: drivers.driverId
 
 relationship AutoDetected_306679bd-08a8-4efc-bf32-688e16ca7f57
 	fromColumn: qualifying.driverId
-	toColumn: 'drivers - Copy'.driverId
+	toColumn: drivers.driverId
 
 relationship AutoDetected_ca1b7972-1c30-414c-9334-b4bfc20449a7
 	fromColumn: results.driverId
-	toColumn: 'drivers - Copy'.driverId
+	toColumn: drivers.driverId
 
 relationship AutoDetected_f4f1d777-8e34-4c88-8f9f-6576b8396083
 	fromColumn: sprint_results.driverId
-	toColumn: 'drivers - Copy'.driverId
+	toColumn: drivers.driverId
 
 relationship AutoDetected_01b279b4-720a-493d-a925-f01f1af1402d
 	crossFilteringBehavior: bothDirections
 	fromCardinality: one
 	fromColumn: driver_images_powerbi.driverId
-	toColumn: 'drivers - Copy'.driverId
+	toColumn: drivers.driverId
 

@@ -7,15 +7,15 @@ table driver_images_powerbi
 			    'driver_images_powerbi'[imageUrl],
 			    'driver_images_powerbi'[driverId],
 			    COALESCE (
-			        SELECTEDVALUE ( 'drivers - Copy'[driverId] ),
+			        SELECTEDVALUE ( drivers[driverId] ),
 			        MAXX (
 			            TOPN (
 			                1,
-			                ALLSELECTED ( 'drivers - Copy'[driverId] ),
+			                ALLSELECTED ( drivers[driverId] ),
 			                CALCULATE ( SUM ( results[points] ) ),
 			                DESC
 			            ),
-			            'drivers - Copy'[driverId]
+			            drivers[driverId]
 			        )
 			    )
 			)
