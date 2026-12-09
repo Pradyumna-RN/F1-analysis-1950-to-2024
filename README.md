@@ -60,6 +60,8 @@ This page focuses on starting position, circuit context, reliability by era, tea
 |   |-- constructor_standings.xlsx
 |   |-- constructors.xlsx
 |   |-- driver_standings.xlsx
+|   |-- driver_images_powerbi.csv
+|   |-- drivers.csv
 |   |-- drivers.xlsx
 |   |-- lap_times.xlsx
 |   |-- pit_stops.xlsx
@@ -81,10 +83,10 @@ This page focuses on starting position, circuit context, reliability by era, tea
 - **Open locally:**
   1. Install [Power BI Desktop](https://powerbi.microsoft.com/desktop/).
   2. Open `F1-Analysis-1950-2024.pbip` (Power BI Project).
-  3. If Power BI asks for the data source path, point it to the `dataset/` folder in this repo and refresh.
+  3. Set the data folder once: **Home → Transform data → Manage parameters → DataFolder** → enter the full path to this repo's `dataset/` folder (ending with a backslash, e.g. `C:\path\to\F1-analysis-1950-to-2024\dataset\`), then **Close & Apply** and **Refresh**.
 
 ## Data & tools
 
-- **Source data:** Excel tables in `dataset/` (races, results, drivers, constructors, standings, lap times, pit stops, qualifying, circuits, seasons, and status).
+- **Source data:** Excel tables and CSVs in `dataset/` (races, results, drivers, constructors, standings, lap times, pit stops, qualifying, circuits, seasons, status, plus `drivers.csv` and `driver_images_powerbi.csv`). All queries read via the `DataFolder` parameter.
 - **Tool:** Power BI Desktop (PBIP project format)
 - **Model:** 15 data tables with relationships across race, driver, constructor, circuit, and status dimensions.

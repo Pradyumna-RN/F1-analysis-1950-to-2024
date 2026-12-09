@@ -67,7 +67,7 @@ table driver_images_powerbi
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\Users\prady\.t3\scratch\2026-11-18-f1-dashboard-pbix-t3-context-ddc17f7c\driver_images_powerbi.csv"),[Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document(File.Contents(DataFolder & "driver_images_powerbi.csv"),[Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Filtered Rows" = Table.SelectRows(#"Promoted Headers", each try Number.FromText(Text.Trim(Text.From([driverId] ?? ""))) <> null otherwise false),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Filtered Rows",{{"driverId", Int64.Type}, {"name", type text}, {"imageUrl", type text}, {"hasImage", Int64.Type}, {"status", type text}}),

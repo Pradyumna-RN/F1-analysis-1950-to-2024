@@ -64,7 +64,7 @@ table lap_times
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("D:\Downloads\f1 dataset\lap_times.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents(DataFolder & "lap_times.xlsx"), null, true),
 				    lap_times_Sheet = Source{[Item="lap_times",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(lap_times_Sheet, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"raceId", Int64.Type}, {"driverId", Int64.Type}, {"lap", Int64.Type}, {"position", Int64.Type}, {"time", type datetime}, {"milliseconds", Int64.Type}})

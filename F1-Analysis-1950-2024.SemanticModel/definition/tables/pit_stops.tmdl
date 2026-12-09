@@ -85,7 +85,7 @@ table pit_stops
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("D:\Downloads\f1 dataset\pit_stops.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents(DataFolder & "pit_stops.xlsx"), null, true),
 				    pit_stops_Sheet = Source{[Item="pit_stops",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(pit_stops_Sheet, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"raceId", Int64.Type}, {"driverId", Int64.Type}, {"stop", Int64.Type}, {"lap", Int64.Type}, {"time", type datetime}, {"duration", type number}, {"milliseconds", Int64.Type}})

@@ -112,7 +112,7 @@ table 'drivers - Copy'
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("D:\Downloads\drivers.csv"),[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document(File.Contents(DataFolder & "drivers.csv"),[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Replaced Null Token" = Table.ReplaceValue(#"Promoted Headers","\N",null,Replacer.ReplaceValue,{"number","code"}),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Replaced Null Token",{{"driverId", Int64.Type}, {"driverRef", type text}, {"number", type text}, {"code", type text}, {"forename", type text}, {"surname", type text}, {"dob", type date}, {"nationality", type text}, {"url", type text}})

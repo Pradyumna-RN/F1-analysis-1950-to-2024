@@ -22,7 +22,7 @@ table status
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("D:\Downloads\f1 dataset\status.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents(DataFolder & "status.xlsx"), null, true),
 				    status_Sheet = Source{[Item="status",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(status_Sheet, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"statusId", Int64.Type}, {"status", type text}})

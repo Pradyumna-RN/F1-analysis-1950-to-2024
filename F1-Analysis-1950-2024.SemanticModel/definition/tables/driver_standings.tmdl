@@ -68,7 +68,7 @@ table driver_standings
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("D:\Downloads\f1 dataset\driver_standings.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents(DataFolder & "driver_standings.xlsx"), null, true),
 				    driver_standings_Sheet = Source{[Item="driver_standings",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(driver_standings_Sheet, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"driverStandingsId", Int64.Type}, {"raceId", Int64.Type}, {"driverId", Int64.Type}, {"points", Int64.Type}, {"position", Int64.Type}, {"positionText", Int64.Type}, {"wins", Int64.Type}}),

@@ -1,6 +1,6 @@
 expression constructor_standings =
 		let
-		    Source = Excel.Workbook(File.Contents("D:\Downloads\f1 dataset\constructor_standings.xlsx"), null, true),
+		    Source = Excel.Workbook(File.Contents(DataFolder & "constructor_standings.xlsx"), null, true),
 		    constructor_standings_Sheet = Source{[Item="constructor_standings",Kind="Sheet"]}[Data],
 		    #"Promoted Headers" = Table.PromoteHeaders(constructor_standings_Sheet, [PromoteAllScalars=true]),
 		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"constructorStandingsId", Int64.Type}, {"raceId", Int64.Type}, {"constructorId", Int64.Type}, {"points", Int64.Type}, {"position", Int64.Type}, {"positionText", type text}, {"wins", Int64.Type}})
@@ -12,3 +12,7 @@ expression constructor_standings =
 
 	annotation PBI_ResultType = Table
 
+
+expression DataFolder = "D:\Downloads\f1 dataset\" meta [IsParameterQuery=true, Type="Text", DefaultValue="D:\Downloads\f1 dataset\", IsParameterQueryRequired=true]
+	kind: m
+	lineageTag: 4353acf3-50f4-4c72-8a12-ca39fde102d4

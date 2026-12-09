@@ -236,7 +236,7 @@ table results
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("D:\Downloads\f1 dataset\results.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents(DataFolder & "results.xlsx"), null, true),
 				    results_Sheet = Source{[Item="results",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(results_Sheet, [PromoteAllScalars=true]),
 				    #"Replaced Null Token" = Table.ReplaceValue(#"Promoted Headers","\N",null,Replacer.ReplaceValue,{"position","milliseconds","fastestLap","rank","fastestLapTime","fastestLapSpeed","number","time"}),

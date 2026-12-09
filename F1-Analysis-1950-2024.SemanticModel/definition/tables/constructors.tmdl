@@ -46,7 +46,7 @@ table constructors
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("D:\Downloads\f1 dataset\constructors.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents(DataFolder & "constructors.xlsx"), null, true),
 				    constructors_Sheet = Source{[Item="constructors",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(constructors_Sheet, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"constructorId", Int64.Type}, {"constructorRef", type text}, {"name", type text}, {"nationality", type text}, {"url", type text}})

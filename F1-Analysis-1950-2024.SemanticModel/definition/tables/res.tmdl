@@ -90,7 +90,7 @@ table res
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("D:\Downloads\f1 dataset\circuits.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents(DataFolder & "circuits.xlsx"), null, true),
 				    circuits_Sheet = Source{[Item="circuits",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(circuits_Sheet, [PromoteAllScalars=true]),
 				    #"Fixed name" = Table.TransformColumns(#"Promoted Headers", {

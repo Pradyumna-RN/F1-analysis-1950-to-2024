@@ -22,7 +22,7 @@ table seasons
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("D:\Downloads\f1 dataset\seasons.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents(DataFolder & "seasons.xlsx"), null, true),
 				    seasons_Sheet = Source{[Item="seasons",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(seasons_Sheet, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"year", Int64.Type}, {"url", type text}})

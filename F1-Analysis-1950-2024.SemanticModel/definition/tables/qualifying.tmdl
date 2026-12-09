@@ -109,7 +109,7 @@ table qualifying
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("D:\Downloads\f1 dataset\qualifying.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents(DataFolder & "qualifying.xlsx"), null, true),
 				    qualifying_Sheet = Source{[Item="qualifying",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(qualifying_Sheet, [PromoteAllScalars=true]),
 				    #"Replaced Null Token" = Table.ReplaceValue(#"Promoted Headers","\N",null,Replacer.ReplaceValue,{"q1","q2","q3"}),
