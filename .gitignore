@@ -1,5 +1,7 @@
 __pycache__/
 *.tmp
+.DS_Store
+Thumbs.db
 
 # Power BI local state
 **/.pbi/localSettings.json
